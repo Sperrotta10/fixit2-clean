@@ -1,7 +1,6 @@
 import { Slot } from 'expo-router'
 import { View, StyleSheet, Text } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 
 import { useFonts } from 'expo-font'; 
@@ -32,13 +31,12 @@ export default function RootLayout() {
 
 
 export  function Layout() {
-    const insets = useSafeAreaInsets();  
 
     return (
-        <View style={{paddingTop: insets.top}}>
-            <Text style={styles.text_Principal}>FixIt</Text>
-            <Slot />
-        </View>
+        <SafeAreaView> 
+                <Text style={styles.text_Principal}>FixIt</Text>
+                <Slot />
+        </SafeAreaView>
     )
 }
 

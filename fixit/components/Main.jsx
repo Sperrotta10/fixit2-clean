@@ -1,7 +1,8 @@
-import { Text, Image,Button,Alert } from 'react-native';
+import { Text, Image,Button,Alert, Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View,StyleSheet } from 'react-native';
-
+import { Link } from 'expo-router';
+ 
 export function Main() {
  
     const insets = useSafeAreaInsets();  
@@ -23,15 +24,28 @@ export function Main() {
             <Text style={styles.text_Terciario}>Que modo deseas usar?</Text>
 
             <View style={{flexDirection: 'column', alignItems:'center', margin: 20, gap: 20}}>
-                <Button 
-                title='Cliente' 
-                onPress={() => Alert.alert('Eres un papu cliente :V')}
-                />
+                
+                <Link asChild href={"/loginClient"}>
+                    <Pressable
+                    style={{backgroundColor: '#216EEF', borderRadius: 10, width: 140,height:40,alignContent:'center',justifyContent:'center',alignItems:'center'}} 
+                    >
+                        <Text 
+                        style={{color:'white', alignContent:'center',justifyContent:'center',fontFamily:'MadimiOne',letterSpacing:0.2,fontSize:15}}>
+                            Cliente
+                        </Text>
+                    </Pressable>
+                </Link>
 
-                <Button 
-                title='Técnico' 
-                onPress={() => Alert.alert('Eres un papu técnico :V')}
-                />
+                <Link asChild href={"/loginTecnico_1"}>
+                    <Pressable
+                    style={{backgroundColor: '#ffff', borderRadius: 10, width: 140,height:40,alignContent:'center',justifyContent:'center',alignItems:'center', borderColor:'#216EEF', borderWidth: 1.5}} 
+                    >
+                        <Text 
+                        style={{color:'#216EEF', alignContent:'center',justifyContent:'center',fontFamily:'MadimiOne',letterSpacing:0.2,fontSize:15}}>
+                            Técnico
+                        </Text>
+                    </Pressable>
+                </Link>
             </View> 
     </View>
   );
