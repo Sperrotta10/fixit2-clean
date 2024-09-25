@@ -1,11 +1,11 @@
 {
   "expo": {
-    
     "name": "fixit",
     "slug": "fixit",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
+    "scheme": "fixit",
     "userInterfaceStyle": "light",
     "splash": {
       "image": "./assets/splash.png",
@@ -24,10 +24,11 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "plugins":[
+    "plugins": [
       [
         "expo-font"
-      ]
+      ],
+      "expo-router"
     ]
   }
 }
