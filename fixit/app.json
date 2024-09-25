@@ -24,11 +24,10 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "plugins": [
-      "expo-font",
-      {
-        "fonts": ["./assets/fonts/MadimiOne.ttf"]
-      }
+    "plugins":[
+      [
+        "expo-font"
+      ]
     ]
   }
 }
