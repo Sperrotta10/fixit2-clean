@@ -1,14 +1,16 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Image } from 'react-native';
-import { SafeAreaView } from 'react-native-web';
+import { StyleSheet, View } from 'react-native';
+import { Main } from './components/Main';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 export default function App() {
   return (
+    <SafeAreaProvider>
       <View style={styles.container}>
-        <Image source={require('./assets/LoginIMG.png')} style={{ width: 250, height: 200 }} />
-        <Text>FixIt</Text>
-        <StatusBar style="inverted" />
+      <StatusBar style="auto" />
+      <Main />
       </View>
+    </SafeAreaProvider>
   );
 }
 
@@ -17,6 +19,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#fff',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
+    
   },
 });
