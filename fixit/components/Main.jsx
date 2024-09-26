@@ -9,6 +9,7 @@ export function Main() {
     
     return (
         
+        
     <View style={{paddingRight: insets.right, paddingLeft: insets.left,gap:20}}>
             <View>
             <Image source={require('../assets/LoginIMG.png')} style={{ width: 350, height: 200 }} />

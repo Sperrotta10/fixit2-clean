@@ -1,5 +1,5 @@
 import { Text, Image, TextInput, Pressable } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View,StyleSheet } from 'react-native';
 import { Link } from 'expo-router'
 

@@ -1,5 +1,5 @@
 import { Slot } from 'expo-router'
-import { View, StyleSheet, Text } from 'react-native';
+import {  StyleSheet, Text, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 
@@ -33,10 +33,14 @@ export default function RootLayout() {
 export  function Layout() {
 
     return (
-        <SafeAreaView> 
+        <ScrollView>
+        <SafeAreaView style={{alignItems:'center'}}> 
+            
                 <Text style={styles.text_Principal}>FixIt</Text>
                 <Slot />
+            
         </SafeAreaView>
+        </ScrollView>
     )
 }
 
