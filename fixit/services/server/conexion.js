@@ -8,6 +8,21 @@ const config = {
     database : ''
 }
 
-const connetion = await mysql.createConnection(config);
+const establecer_conexion = async () => {
 
-module.exports = connetion;
+    try{
+
+        // creamos la conexion a la base de datos
+        const connetion = await mysql.createConnection(config);
+        console.log("Conectado a la base de datos");
+        return connetion;
+
+    } catch(error) {
+
+        // capturamos el error de la conexion
+        console.error("Error al conectarse a la base de datos", error)
+        throw error; 
+    }
+}
+
+module.exports = {establecer_conexion};
