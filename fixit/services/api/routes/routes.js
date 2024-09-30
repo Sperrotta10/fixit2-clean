@@ -1,5 +1,6 @@
 const express = require('express');
 const {create_register,obtener} = require('../controller/register')
+const {create_login} = require('../controller/login')
 
 const rutas = () => {
 
@@ -8,6 +9,7 @@ const rutas = () => {
 
     routes.post('/register', create_register);
     routes.get('/mensaje', obtener);
+    routes.post('/login', create_login);
 
     return routes;
 }
