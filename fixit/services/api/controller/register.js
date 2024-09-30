@@ -1,7 +1,17 @@
-const app = require('../../server/servidor')
 const bcrypt = require('bcrypt')
 const get_connetion = require('../../server/conexion')
 
+
+/*
+
+- BASE DE DATOS
+
+- Hay que hacer la tablas de MySql
+- para saber el nombre de la tabla
+- para saber los nombres de la atributos
+- esto es solo una referencia, despues se ajusta a lo que se tenga establecido en la base de datos
+
+*/
 
 const create_register = async (req,res) => {
 
