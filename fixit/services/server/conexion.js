@@ -1,5 +1,17 @@
 const mysql = require('mysql2/promise');
 
+
+/*
+
+- BASE DE DATOS
+
+- Hay que hacer la base de datos
+- para conocer el port
+- la password
+- database
+
+*/
+
 const config = {
     host : "localhost",
     user : 'root',
