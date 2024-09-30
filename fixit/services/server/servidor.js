@@ -1,12 +1,13 @@
 const express = require('express');
+const rutas = require('../api/routes/routes');
 
-app = express();
+const app = express();
 
 app.use(express.json());
+
+app.use('/', rutas()); // definimos las rutas
 
 const PORT = process.env.PORT ?? 3000;
 app.listen(PORT, () => {
   console.log(`server listening on port http://localhost:${PORT}`)
 })
-
-module.exports = app;
