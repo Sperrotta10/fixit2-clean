@@ -35,9 +35,10 @@ export function LoginClient_1() {
                         </Link>
                     </Text>
                 </View>
+                
             </View>
             
-            <View style={{alignItems:'flex-end',marginRight:30,marginTop:80}}>
+            <View style={{alignItems:'flex-end',marginRight:30,paddingTop:insets.top}}>
                 <Link asChild href={"/home"}>
                         <Pressable
                         style={{backgroundColor: '#216EEF', borderRadius: 10, width: 140,height:40,alignContent:'center',justifyContent:'center',alignItems:'center', borderColor:'#216EEF', borderWidth: 1.5}} 

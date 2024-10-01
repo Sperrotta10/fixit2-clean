@@ -37,7 +37,7 @@ export function Main() {
                     </Pressable>
                 </Link>
 
-                <Link asChild href={"/loginTecnico_1"}>
+                <Link asChild href={"/Tech_Login"}>
                     <Pressable
                     style={{backgroundColor: '#ffff', borderRadius: 10, width: 140,height:40,alignContent:'center',justifyContent:'center',alignItems:'center', borderColor:'#216EEF', borderWidth: 1.5}} 
                     >
