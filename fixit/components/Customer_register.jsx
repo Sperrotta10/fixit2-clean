@@ -3,7 +3,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View,StyleSheet } from 'react-native';
 import { Link } from 'expo-router'
 
-export default function LoginClient_1() {
+export function Customer_register() {
     const insets = useSafeAreaInsets();  
 
     return (
@@ -12,15 +12,21 @@ export default function LoginClient_1() {
                 <Image source={require('../assets/LoginIMG.png')} style={{ width: 350, height: 200 }} />
             </View>
 
-            <Text style={styles.text_Principal}>Inicio de Sesión</Text>
+            <Text style={styles.text_Principal}>Registro</Text>
             
             <View style={{gap:15,alignItems:'flex-start'}}>
                 <TextInput 
                     style={styles.input}
-                    placeholder='Nombre de Usuario/Correo Electronico'
+                    placeholder='Nombre de Usuario'
                     keyboardType='email-address'
                 >
                 </TextInput>
+
+                <TextInput 
+                    style={styles.input}
+                    placeholder='Correo Electronico'
+                >
+                </TextInput>   
 
                 <TextInput 
                     style={styles.input}
@@ -29,9 +35,9 @@ export default function LoginClient_1() {
                 </TextInput>                
             
                 <View style={{marginLeft:30}}>
-                    <Text style={styles.text_Secundario}>No tienes cuenta? 
-                        <Link asChild style={{color:'#216EEF',opacity:1}} href={'/registroCliente'}>
-                            <Text> Crea una nueva</Text>
+                    <Text style={styles.text_Secundario}>Ya tienes cuenta? 
+                        <Link asChild style={{color:'#216EEF',opacity:1}} href={'/Customer_Login'}>
+                            <Text> Ingresa Aqui</Text>
                         </Link>
                     </Text>
                 </View>
@@ -44,7 +50,7 @@ export default function LoginClient_1() {
                         >
                             <Text 
                             style={{color:'white', alignContent:'center',justifyContent:'center',fontFamily:'MadimiOne',letterSpacing:0.2,fontSize:15}}>
-                                Iniciar Sesión
+                                Registrarse
                             </Text>
                         </Pressable>
                 </Link>

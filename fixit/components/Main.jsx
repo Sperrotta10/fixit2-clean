@@ -1,4 +1,4 @@
-import { Text, Image,Button,Alert, Pressable } from 'react-native';
+import { Text, Image, Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View,StyleSheet } from 'react-native';
 import { Link } from 'expo-router';
@@ -26,7 +26,7 @@ export function Main() {
 
             <View style={{flexDirection: 'column', alignItems:'center', margin: 20, gap: 20}}>
                 
-                <Link asChild href={"/loginClient"}>
+                <Link asChild href={"/Customer_Login"}>
                     <Pressable
                     style={{backgroundColor: '#216EEF', borderRadius: 10, width: 140,height:40,alignContent:'center',justifyContent:'center',alignItems:'center'}} 
                     >
