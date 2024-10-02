@@ -1,4 +1,4 @@
-const bcrypt = require('bcrypt')
+const bcryptjs = require('bcryptjs')
 const get_connetion = require('../../server/conexion')
 
 require('dotenv').config(); // Carga las variables de entorno
@@ -20,7 +20,7 @@ const create_login = async (req,res) => {
         if(user.length > 0){
 
             // comparamos las password para ver si coinciden
-            const result = await bcrypt.compare(password, user.password);
+            const result = await bcryptjs.compare(password, user.password);
 
             if(result){
 
