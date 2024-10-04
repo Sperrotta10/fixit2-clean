@@ -12,12 +12,12 @@
         <!-- Login Form -->
         <div class="form-container" id="login-form">
             <h2>Login</h2>
-            <form action="/login" method="POST">
+            <form action="http://localhost:3000/login" method="POST">
                 <label for="login-email">Email</label>
-                <input type="email" id="login-email" placeholder="Ingresa tu email" required>
+                <input type="email" name="email" id="login-email" placeholder="Ingresa tu email" required>
                 
                 <label for="login-password">Contraseña</label>
-                <input type="password" id="login-password" placeholder="Ingresa tu contraseña" required>
+                <input type="password" name="password" id="login-password" placeholder="Ingresa tu contraseña" required>
 
                 <button type="submit">Iniciar Sesión</button>
                 <p>¿No tienes una cuenta? <a href="#" onclick="showRegister()">Regístrate</a></p>

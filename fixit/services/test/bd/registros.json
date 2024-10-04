@@ -3,5 +3,10 @@
     "nombre": "santiago",
     "email": "santi@gmail.com",
     "hash": "$2a$10$7yQtJjZLzg8oIzTmqEQq.uIspP6aqjvnQgXFC8sX.3nX4SLIxRyFG"
+  },
+  {
+    "nombre": "Rodrigo",
+    "email": "rodri@gmail.com",
+    "hash": "$2a$10$BVp2PHK9EQZet4syoFWDPuW9QcbOK0yV87uxKX6G9RNkQGn3AQpri"
   }
 ]
