@@ -1,6 +1,5 @@
-import { Slot } from 'expo-router'
-import {  StyleSheet, Text, ScrollView } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Stack } from 'expo-router'
+import { Text, StyleSheet } from 'react-native';
 
 
 import { useFonts } from 'expo-font'; 
@@ -33,26 +32,43 @@ export default function RootLayout() {
 export  function Layout() {
 
     return (
-        <ScrollView>
-        <SafeAreaView style={{alignItems:'center'}}> 
-            
-                <Text style={styles.text_Principal}>FixIt</Text>
-                <Slot />
-            
-        </SafeAreaView>
-        </ScrollView>
+                <Stack
+
+                screenOptions={
+
+                
+                    {
+                      contentStyle: {backgroundColor: 'white'},
+                      headerTitle: (props) => (
+                        <Text style={styles.text_Principal}>FixIt</Text>
+                      ),
+                      headerTitleStyle: {
+                        fontFamily: 'MadimiOne',
+                        fontSize: 26,
+                        color: '#162855',
+                        textAlign: 'center',
+                      },
+                      headerShadowVisible: false,
+                      headerTitleAlign: 'center',
+                      
+                      
+                     
+                    }
+                }
+                
+                />
     )
 }
 
+
 const styles=StyleSheet.create({
-    text_Principal: {
-        color: '#162855',
-        fontSize: 26,
-        textAlign: 'center',
-        fontFamily: 'MadimiOne',
-        margin: 10,
-        marginBottom: 30,
-        alignContent:'center',
-    }
-}
-)
+  text_Principal: {
+      color: '#162855',
+      fontSize: 26,
+      textAlign: 'center',
+      fontFamily: 'MadimiOne',
+      alignContent:'center',
+      justifyContent:'center',
+      alignItems:'center',
+  }
+})
