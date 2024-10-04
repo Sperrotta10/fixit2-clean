@@ -26,7 +26,6 @@ const create_register = async (req,res) => {
         // encriptamos la password con el hash
         const salt = await bcryptjs.genSalt(10);
         const hash = await bcryptjs.hash(password, salt);
-        console.log("Hola")
 
         // Leer los usuarios existentes desde el archivo
         const users = readUsersFromFile();
