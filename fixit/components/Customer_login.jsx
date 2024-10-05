@@ -1,10 +1,20 @@
 import { Text, Image, TextInput, Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View,StyleSheet } from 'react-native';
-import { Link } from 'expo-router'
+import { Link, router,useNavigationContainerRef } from 'expo-router'
+import { StackActions } from '@react-navigation/native';
+
+
+
 
 export function LoginClient_1() {
     const insets = useSafeAreaInsets();  
+    const rootNavigation = useNavigationContainerRef();
+
+    const navigate = () => {
+	    rootNavigation.dispatch(StackActions.popToTop());
+	    router.replace('/(tabs)/Home');
+    };
 
     return (
         <View style={{paddingRight: insets.right, paddingLeft: insets.left,gap:15}}>
@@ -39,8 +49,8 @@ export function LoginClient_1() {
             </View>
             
             <View style={{alignItems:'flex-end',marginRight:30,paddingTop:insets.top}}>
-                <Link asChild href={"/home"}>
                         <Pressable
+                        onPress={navigate}
                         style={{backgroundColor: '#216EEF', borderRadius: 10, width: 140,height:40,alignContent:'center',justifyContent:'center',alignItems:'center', borderColor:'#216EEF', borderWidth: 1.5}} 
                         >
                             <Text 
@@ -48,7 +58,6 @@ export function LoginClient_1() {
                                 Iniciar Sesión
                             </Text>
                         </Pressable>
-                </Link>
             </View>
             
     </View>

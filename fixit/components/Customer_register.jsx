@@ -62,7 +62,7 @@ export function Customer_register() {
             </View>
             
             <View style={{alignItems:'flex-end',marginRight:30,marginTop:insets.top}}>
-                <Link asChild href={"/home"}>
+                <Link asChild href={"/Customer_Login"}>
                     <Pressable
                         style={{backgroundColor: '#216EEF', borderRadius: 10, width: 140,height:40,alignContent:'center',justifyContent:'center',alignItems:'center', borderColor:'#216EEF', borderWidth: 1.5}} 
                     >

@@ -35,8 +35,6 @@ export  function Layout() {
                 <Stack
 
                 screenOptions={
-
-                
                     {
                       contentStyle: {backgroundColor: 'white'},
                       headerTitle: (props) => (
