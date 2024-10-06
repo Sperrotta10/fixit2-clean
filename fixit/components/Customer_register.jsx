@@ -58,15 +58,20 @@ export function Customer_register() {
     
             if(!response.ok){
                 if (response.status === 404) {
-                    console.log("La URL 'http:localhost:3000/register' no se encontró.");
-                    alert("Error en el registro");
+                    console.log("La URL 'http://localhost:3000/register' no se encontró.");
+                    Alert.alert("Error en el registro");
+
+                
+                } else if(response.status === 400){
+                    handleLoginRedirect() // si el status es 400 el register ya existe, entonces lo rederijimos al login
+                    Alert.alert("Message","Ya estas Registrado.");
                 } else {
                     Alert.alert("Error","Ha ocurrido un error al Registrarse.");
                     throw new Error(`Error en la solicitud: ${response.status}`);
                 }
                 return
             } else {
-                console.log("Respuesta Exitosa")
+                console.log("Respuesta Exitosa");
                 Alert.alert("Éxito", "El Register fue exitoso.");
                 handleLoginRedirect();
             }
