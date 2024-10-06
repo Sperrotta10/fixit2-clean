@@ -1,7 +1,8 @@
-import { Text, Image, TextInput, Pressable } from 'react-native';
+import { Text, Image, TextInput, Pressable, Alert } from 'react-native';
+import React, { useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View,StyleSheet } from 'react-native';
-import { Link, router,useNavigationContainerRef } from 'expo-router'
+import { useRouter,useNavigationContainerRef } from 'expo-router'
 import { StackActions } from '@react-navigation/native';
 
 
@@ -11,10 +12,62 @@ export function LoginClient_1() {
     const insets = useSafeAreaInsets();  
     const rootNavigation = useNavigationContainerRef();
 
+    // entrada de datos
+    const [email, set_email] = useState("");
+    const [password, set_password] = useState("");
+
+    const router = useRouter(); // Usa useRouter para la navegación
+
+    // navegation al home
     const navigate = () => {
 	    rootNavigation.dispatch(StackActions.popToTop());
 	    router.replace('/(tabs)/Home');
     };
+
+    // funcion para navegar a la pagina de register del cliente
+    const handleNavigate = () => {
+        router.push('/Customer_register'); // Navegar a la nueva página
+    };
+
+    // funcion para logear al cliente
+    const login_cliente = async () => {
+
+        const datos_cliente = {
+            email : email,
+            password : password,
+        }
+
+        console.log(datos_cliente);
+
+        try{
+
+            const response = await fetch('http://localhost:3000/login',{
+                method : 'POST',
+                headers : {
+                    'Content-Type': 'application/json',
+                },
+                body : JSON.stringify(datos_cliente),
+            })
+
+            if(!response.ok){
+                if (response.status === 404) {
+                    console.log("La URL 'http://localhost:3000/login' no se encontró.");
+                    Alert.alert("Error al Logearse");
+                } else {
+                    Alert.alert("Error","Ha ocurrido un error al Logearse.");
+                    throw new Error(`Error en la solicitud: ${response.status}`);
+                }
+                return
+            } else {
+                console.log("Login Exitoso!");
+                Alert.alert("Exito", "Login Exitoso");
+                navigate();
+            }
+
+        } catch(error) {
+            console.log("Error en el login.", error);
+        }
+    }
 
     return (
         <View style={{paddingRight: insets.right, paddingLeft: insets.left,gap:15}}>
@@ -29,20 +82,29 @@ export function LoginClient_1() {
                     style={styles.input}
                     placeholder='Nombre de Usuario/Correo Electronico'
                     keyboardType='email-address'
+                    value = {email}
+                    onChangeText = {set_email}
                 >
                 </TextInput>
 
                 <TextInput 
                     style={styles.input}
                     placeholder='Contraseña'
-                    secureTextEntry={true}                >
+                    secureTextEntry={true} 
+                    value = {password}
+                    onChangeText = {set_password}               >
                 </TextInput>                
             
                 <View style={{marginLeft:30}}>
                     <Text style={styles.text_Secundario}>No tienes cuenta? 
-                        <Link asChild style={{color:'#216EEF',opacity:1}} href={'/Customer_register'}>
-                            <Text> Crea una nueva</Text>
-                        </Link>
+                        
+                        <Text
+                            onPress={handleNavigate} // Cambiar a onPress
+                            style={{ color: '#216EEF', opacity: 1 }}
+                        > 
+                        Crea una nueva
+                        </Text>
+                        
                     </Text>
                 </View>
                 
@@ -50,7 +112,7 @@ export function LoginClient_1() {
             
             <View style={{alignItems:'flex-end',marginRight:30,paddingTop:insets.top}}>
                         <Pressable
-                        onPress={navigate}
+                        onPress={login_cliente}
                         style={{backgroundColor: '#216EEF', borderRadius: 10, width: 140,height:40,alignContent:'center',justifyContent:'center',alignItems:'center', borderColor:'#216EEF', borderWidth: 1.5}} 
                         >
                             <Text 
