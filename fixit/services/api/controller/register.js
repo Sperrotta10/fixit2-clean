@@ -5,7 +5,7 @@ const create_register = async (req,res) => {
 
     try{
         console.log(req.body);
-        const {nombre, email, password} = req.body;
+        const {nombre, email, telefono, password} = req.body;
 
         // conexion a la base de datos
         const connetion = await establecer_conexion();
@@ -19,7 +19,7 @@ const create_register = async (req,res) => {
         const hash = await bcryptjs.hash(password, salt);
 
         // guardamos en la base de datos
-        const resultado = await connetion.query('INSERT INTO register (nombre,email,password) VALUES (?,?,?)', [nombre,email,hash])
+        const resultado = await connetion.query('INSERT INTO register (nombre,email,telefono,password) VALUES (?,?,?,?)', [nombre,email,telefono,hash])
         
 
         // indicamos el status de la respuesta
