@@ -1,8 +1,8 @@
-import { Text, TextInput, Pressable } from 'react-native';
+import { Text, TextInput, Pressable, Alert } from 'react-native';
 import React, { useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View,StyleSheet } from 'react-native';
-import { Link } from 'expo-router'
+import { useRouter } from 'expo-router'
 import { Radio_Button } from './RadioButton';
 import ModalTerminos from './ModalTerminos'; // Importamos el modal
 
@@ -10,10 +10,73 @@ export function Customer_register() {
     const insets = useSafeAreaInsets();  
     const [modalVisible, setModalVisible] = useState(false);
     const [tipo, setTipo] = useState(1);  // Cambiamos 'var tipo' a un estado
+
+    // entrada de datos
+    const [nombre_user, set_nombre_user] = useState("");
+    const [email, set_email] = useState("");
+    const [telefono, set_telefono] = useState("");
+    const [password, set_password] = useState("");
+
+    // estados para los radio buttons
+    const [acceptedTerms, setAcceptedTerms] = useState(false);
+    const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
+
+    const router = useRouter(); // Usa useRouter para la navegación
     
     function modal(num){
         setTipo(num);  // Cambiamos el valor del estado 'tipo'
         setModalVisible(true);  // Mostramos el modal
+    }
+
+    // funcion para redirigir al login
+    const handleLoginRedirect = () => {
+        router.push('/Customer_Login'); // Redirigir a la página de inicio de sesión
+      };
+
+    // funcion para registrarse el cliente
+    const register_cliente = async () => {
+        console.log(nombre_user);
+        console.log(email);
+        console.log(telefono);
+        console.log(password);
+
+        const datos_cliente = {
+            nombre : nombre_user,
+            email : email,
+            telefono : telefono,
+            password : password
+        }
+
+        try{
+            const response = await fetch('http://localhost:3000/register', {
+                method : 'POST',
+                headers : {
+                    'Content-Type': 'application/json',
+                },
+                body : JSON.stringify(datos_cliente),
+            });
+    
+            if(!response.ok){
+                if (response.status === 404) {
+                    console.log("La URL 'http:localhost:3000/register' no se encontró.");
+                    alert("Error en el registro");
+                } else {
+                    Alert.alert("Error","Ha ocurrido un error al Registrarse.");
+                    throw new Error(`Error en la solicitud: ${response.status}`);
+                }
+                return
+            } else {
+                console.log("Respuesta Exitosa")
+                Alert.alert("Éxito", "El Register fue exitoso.");
+                handleLoginRedirect();
+            }
+
+        } catch(error) {
+
+            console.log("Error en el registro", error);
+
+        }
+        
     }
 
     return (
@@ -24,37 +87,50 @@ export function Customer_register() {
                 <TextInput 
                     style={styles.input}
                     placeholder='Nombre de Usuario'
-                    keyboardType='email-address'
+                    value = {nombre_user}
+                    onChangeText = {set_nombre_user}
                 />
                 <TextInput 
                     style={styles.input}
                     placeholder='Correo Electronico'
+                    keyboardType='email-address'
+                    value = {email}
+                    onChangeText = {set_email}
                 />
                 <TextInput 
                     style={styles.input}
                     placeholder='Numero Telefónico'
+                    keyboardType='phone-pad'
+                    value = {telefono}
+                    onChangeText = {set_telefono}
                 />
                 <TextInput 
                     style={styles.input}
                     placeholder='Contraseña'
                     secureTextEntry={true}
+                    value = {password}
+                    onChangeText = {set_password}
                 />                
             
                 <View style={{marginLeft:insets.top}}>
                     <Text style={styles.text_Secundario}>¿Ya tienes cuenta? 
-                        <Link asChild style={{color:'#216EEF',opacity:1}} href={'/Customer_Login'}>
-                            <Text> Ingresa Aquí</Text>
-                        </Link>
+                        
+                        <Text 
+                            style={{ color: '#216EEF', opacity: 1 }} 
+                            onPress={handleLoginRedirect} 
+                        >
+                            Ingresa Aquí
+                        </Text>
                     </Text>
                 </View>
 
                 <View style={{display: 'flex', flexDirection:'row',flexWrap:'wrap', marginLeft:25}}>
-                    <Radio_Button text={'Acepto los términos y condiciones de uso.'} value={'Terminos'} />
+                    <Radio_Button text={'Acepto los términos y condiciones de uso.'} value={'Terminos'} checked={acceptedTerms} setChecked={setAcceptedTerms} />
                     <Pressable style={{justifyContent:'center'}} onPress={() => {modal(1)}}>
                         <Text style={styles.text_modal}> Leer</Text>
                     </Pressable>
 
-                    <Radio_Button text={'Acepto la política de privacidad.'} value={'Privacidad'}/>
+                    <Radio_Button text={'Acepto la política de privacidad.'} value={'Privacidad'} checked={acceptedPrivacy} setChecked={setAcceptedPrivacy} />
                     <Pressable style={{justifyContent:'center'}} onPress={() => {modal(2)}}>
                         <Text style={styles.text_modal}> Leer</Text>
                     </Pressable>
@@ -62,16 +138,18 @@ export function Customer_register() {
             </View>
             
             <View style={{alignItems:'flex-end',marginRight:30,marginTop:insets.top}}>
-                <Link asChild href={"/Customer_Login"}>
-                    <Pressable
-                        style={{backgroundColor: '#216EEF', borderRadius: 10, width: 140,height:40,alignContent:'center',justifyContent:'center',alignItems:'center', borderColor:'#216EEF', borderWidth: 1.5}} 
-                    >
-                        <Text 
-                            style={{color:'white', alignContent:'center',justifyContent:'center',fontFamily:'MadimiOne',letterSpacing:0.2,fontSize:15}}>
-                            Registrarse
-                        </Text>
-                    </Pressable>
-                </Link>
+                
+                <Pressable
+                    onPress={register_cliente}
+                    style={{backgroundColor: '#216EEF', borderRadius: 10, width: 140,height:40,alignContent:'center',justifyContent:'center',alignItems:'center', borderColor:'#216EEF', borderWidth: 1.5}} 
+                    disabled={!acceptedTerms || !acceptedPrivacy || nombre_user === '' || email === '' || telefono === '' || password === ''}
+                >
+                    <Text 
+                        style={{color:'white', alignContent:'center',justifyContent:'center',fontFamily:'MadimiOne',letterSpacing:0.2,fontSize:15}}>
+                        Registrarse
+                    </Text>
+                </Pressable>
+                
             </View>
             
             <ModalTerminos 
