@@ -4,6 +4,7 @@ use fixit;
 CREATE TABLE register (
 	id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(20) NOT NULL,
+    telefono VARCHAR(15) NOT NULL,
     email VARCHAR(100) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL
 );
