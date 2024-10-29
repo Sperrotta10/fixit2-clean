@@ -58,7 +58,7 @@ export function Customer_register() {
     
             if(!response.ok){
                 if (response.status === 404) {
-                    console.log("La URL 'http://localhost:3000/register' no se encontró.");
+                    console.log("La URL 'http://localhost:8081/register' no se encontró.");
                     Alert.alert("Error en el registro");
 
                 

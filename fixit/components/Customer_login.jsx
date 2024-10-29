@@ -51,7 +51,7 @@ export function LoginClient_1() {
 
             if(!response.ok){
                 if (response.status === 404) {
-                    console.log("La URL 'http://localhost:3000/login' no se encontró.");
+                    console.log("La URL 'http://localhost:8081/login' no se encontró.");
                     Alert.alert("Error al Logearse");
                 } else {
                     Alert.alert("Error","Ha ocurrido un error al Logearse.");
