@@ -16,6 +16,26 @@ export function LoginClient_1() {
     const [email, set_email] = useState("");
     const [password, set_password] = useState("");
 
+    // Dirección ipv4
+    
+    const IP='localhost'
+
+    
+    // const IP='localhost'
+
+    
+    // const IP='localhost'
+
+    
+    // const IP='localhost'
+
+    // IP web
+    // const IP ='localhost'
+
+    const WEB=3000
+    const MOVIL=8081
+
+
     const router = useRouter(); // Usa useRouter para la navegación
 
     // navegation al home
@@ -41,7 +61,7 @@ export function LoginClient_1() {
 
         try{
 
-            const response = await fetch('http://localhost:3000/login',{
+            const response = await fetch(`http://${IP}:${MOVIL}/login`,{
                 method : 'POST',
                 headers : {
                     'Content-Type': 'application/json',
@@ -51,7 +71,7 @@ export function LoginClient_1() {
 
             if(!response.ok){
                 if (response.status === 404) {
-                    console.log("La URL 'http://localhost:8081/login' no se encontró.");
+                    console.log(`La URL http://${IP}:${MOVIL}/login no se encontró.`);
                     Alert.alert("Error al Logearse");
                 } else {
                     Alert.alert("Error","Ha ocurrido un error al Logearse.");

@@ -21,6 +21,23 @@ export function Customer_register() {
     const [acceptedTerms, setAcceptedTerms] = useState(false);
     const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
 
+    // Dirección ipv4
+    
+    const IP='localhost'
+
+    
+    // const IP='localhost'
+
+    
+    // const IP='localhost'
+
+    
+    // const IP='localhost'
+
+    const WEB=3000
+    const MOVIL=8081
+
+
     const router = useRouter(); // Usa useRouter para la navegación
     
     function modal(num){
@@ -48,7 +65,7 @@ export function Customer_register() {
         }
 
         try{
-            const response = await fetch('http://localhost:3000/register', {
+            const response = await fetch(`http://${IP}:${MOVIL}/register`, {
                 method : 'POST',
                 headers : {
                     'Content-Type': 'application/json',
@@ -58,7 +75,7 @@ export function Customer_register() {
     
             if(!response.ok){
                 if (response.status === 404) {
-                    console.log("La URL 'http://localhost:8081/register' no se encontró.");
+                    console.log(`La URL http://${IP}:${MOVIL}/register no se encontró.`);
                     Alert.alert("Error en el registro");
 
                 
