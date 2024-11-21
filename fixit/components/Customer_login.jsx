@@ -4,8 +4,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View,StyleSheet } from 'react-native';
 import { useRouter,useNavigationContainerRef } from 'expo-router'
 import { StackActions } from '@react-navigation/native';
-
-
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import Globals from '../services/server/config_ip';
 
 
 export function LoginClient_1() {
@@ -16,24 +16,9 @@ export function LoginClient_1() {
     const [email, set_email] = useState("");
     const [password, set_password] = useState("");
 
-    // Dirección ipv4
-    
-    const IP='localhost'
-
-    
-    // const IP='localhost'
-
-    
-    // const IP='localhost'
-
-    
-    // const IP='localhost'
-
-    // IP web
-    // const IP ='localhost'
-
-    const WEB=3000
-    const MOVIL=8081
+    // obtenemos config para las fetch
+    const IP = Globals.getIp();
+    const PORT = Globals.getPort();
 
 
     const router = useRouter(); // Usa useRouter para la navegación
@@ -61,7 +46,7 @@ export function LoginClient_1() {
 
         try{
 
-            const response = await fetch(`http://${IP}:${MOVIL}/login`,{
+            const response = await fetch(`http://${IP}:${PORT}/login`,{
                 method : 'POST',
                 headers : {
                     'Content-Type': 'application/json',
@@ -71,7 +56,7 @@ export function LoginClient_1() {
 
             if(!response.ok){
                 if (response.status === 404) {
-                    console.log(`La URL http://${IP}:${MOVIL}/login no se encontró.`);
+                    console.log(`La URL http://${IP}:${PORT}/login no se encontró.`);
                     Alert.alert("Error al Logearse");
                 } else {
                     Alert.alert("Error","Ha ocurrido un error al Logearse.");
@@ -79,15 +64,56 @@ export function LoginClient_1() {
                 }
                 return
             } else {
-                console.log("Login Exitoso!");
-                Alert.alert("Exito", "Login Exitoso");
-                navigate();
+
+                try {
+                    const data = await response.json();
+                    const { token } = data;
+
+                    // Guardar el token en AsyncStorage
+                    saveToken(token);
+
+                    console.log("Login Exitoso!", token);
+                    Alert.alert("Exito", "Login Exitoso");
+                    navigate();
+                    
+                } catch (error) {
+                    console.error("Error al hacer login", error);
+                }
+
             }
 
         } catch(error) {
             console.log("Error en el login.", error);
         }
     }
+
+    // Función para guardar el token
+    const saveToken = async (token) => {
+        try {
+            await AsyncStorage.setItem('userToken', token);
+        } catch (e) {
+            console.error('Error al guardar el token:', e);
+        }
+    };
+    
+    // Función para obtener el token
+    const getToken = async () => {
+        try {
+            return await AsyncStorage.getItem('userToken');
+        } catch (e) {
+            console.error('Error al obtener el token:', e);
+            return null;
+        }
+    };
+    
+    // Función para eliminar el token
+    const removeToken = async () => {
+        try {
+            await AsyncStorage.removeItem('userToken');
+        } catch (e) {
+            console.error('Error al eliminar el token:', e);
+        }
+    };
 
     return (
         <View style={{paddingRight: insets.right, paddingLeft: insets.left,gap:15}}>
