@@ -47,4 +47,40 @@ const create_login = async (req,res) => {
 }
 
 
-module.exports = {create_login};
+const validarToken = (req, res) => {
+    const authHeader = req.headers.authorization;
+
+    if (!authHeader) {
+        console.error("Header Authorization no proporcionado");
+        return res.status(401).json({ message: "Token no proporcionado" });
+    }
+
+    const token = authHeader.split(' ')[1]; // Obtener el token del header
+    console.log("Token recibido en el servidor:", token);
+
+    try {
+        const decoded = jwt.verify(token, secret); // Validar el token
+        console.log("Token válido. Decodificado:", decoded);
+        res.status(200).json({ message: "Token válido", user: decoded });
+    } catch (error) {
+        console.error("Error al validar el token:", error.message);
+        if (error.name === "TokenExpiredError") {
+            console.error("El token ha expirado.");
+        } else if (error.name === "JsonWebTokenError") {
+            console.error("Token inválido.");
+        }
+        res.status(401).json({ message: error.message });
+    }
+};
+
+
+const obtener_datos = async (req, res) => {
+    const consulta = 'SELECT * FROM register';
+    const connetion = await establecer_conexion();
+
+    const response = await connetion.query(consulta);
+    res.json(response);
+};
+
+
+module.exports = {create_login, obtener_datos, validarToken};

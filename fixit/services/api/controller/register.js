@@ -19,11 +19,18 @@ const create_register = async (req,res) => {
         const hash = await bcryptjs.hash(password, salt);
 
         // guardamos en la base de datos
-        const resultado = await connetion.query('INSERT INTO register (nombre,email,telefono,password) VALUES (?,?,?,?)', [nombre,email,telefono,hash])
+
+        try {
+
+            const resultado = await connetion.query('INSERT INTO register (nombre,email,telefono,password) VALUES (?,?,?,?)', [nombre,email,telefono,hash])
         
 
-        // indicamos el status de la respuesta
-        return res.status(201).json({message : 'Usuario registrado correctamente'});
+            // indicamos el status de la respuesta
+            return res.status(201).json({message : 'Usuario registrado correctamente'});
+            
+        } catch (error) {
+            console.error("Error al guardar usuario", error);
+        }
 
     } catch(err) {
         // indicamos el status del error
