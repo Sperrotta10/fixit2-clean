@@ -46,7 +46,7 @@ export function LoginClient_1() {
 
         try{
 
-            const response = await fetch(`http://${IP}:${PORT}/login`,{
+            const response = await fetch(`http://localhost:3000/login`,{
                 method : 'POST',
                 headers : {
                     'Content-Type': 'application/json',

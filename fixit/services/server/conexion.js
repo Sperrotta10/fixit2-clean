@@ -10,7 +10,6 @@ const configuracion = {
     database: process.env.DB_DATABASE
 };
 
-console.log(configuracion);
 const establecer_conexion = async () => {
 
     try{

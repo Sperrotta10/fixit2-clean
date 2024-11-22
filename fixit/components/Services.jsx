@@ -8,36 +8,48 @@ export function Servicios() {
   
   const [mostrarTarjetas, setMostrarTarjetas] = useState(true);
   const [opcionesSeleccionadas, setOpcionesSeleccionadas] = useState([]);
+  
+  // Estado para almacenar las opciones elegidas
+  const [opcionesElegidas, setOpcionesElegidas] = useState([]);
 
   const opciones = [
-    { id: 1, text: 'Línea Blanca', imageUrl: require('../assets/electrodomesticos.png') },
-    { id: 2, text: 'Tecnología', imageUrl: require('../assets/chat.png') },
-    { id: 3, text: 'Electrodomésticos', imageUrl: require('../assets/electrodomesticos.png') },
+    { id: 1, text: 'Línea Blanca', value: 'linea_blanca', imageUrl: require('../assets/electrodomesticos.png') },
+    { id: 2, text: 'Tecnología', value: 'tecnologia', imageUrl: require('../assets/chat.png') },
+    { id: 3, text: 'Electrodomésticos', value: 'electrodomesticos', imageUrl: require('../assets/electrodomesticos.png') },
   ];
-  
+
   const nuevasOpcionesPorServicio = {
     1: [
-      { id: 4, text: 'Instalación de Línea Blanca', imageUrl: require('../assets/chat.png') },
-      { id: 5, text: 'Reparación de Línea Blanca', imageUrl: require('../assets/chat.png') },
+      { id: 4, text: 'Instalación de Línea Blanca', value: 'instalacion_linea_blanca', imageUrl: require('../assets/chat.png') },
+      { id: 5, text: 'Reparación de Línea Blanca', value: 'reparacion_linea_blanca', imageUrl: require('../assets/chat.png') },
     ],
     2: [
-      { id: 6, text: 'Soporte Técnico', imageUrl: require('../assets/chat.png') },
-      { id: 7, text: 'Venta de Accesorios', imageUrl: require('../assets/chat.png') },
+      { id: 6, text: 'Soporte Técnico', value: 'soporte_tecnico', imageUrl: require('../assets/chat.png') },
+      { id: 7, text: 'Venta de Accesorios', value: 'venta_accesorios', imageUrl: require('../assets/chat.png') },
     ],
     3: [
-      { id: 8, text: 'Asesoría en Compras', imageUrl: require('../assets/chat.png') },
-      { id: 9, text: 'Mantenimiento de Electrodomésticos', imageUrl: require('../assets/chat.png') },
+      { id: 8, text: 'Asesoría en Compras', value: 'asesoria_compras', imageUrl: require('../assets/chat.png') },
+      { id: 9, text: 'Mantenimiento de Electrodomésticos', value: 'mantenimiento_electrodomesticos', imageUrl: require('../assets/chat.png') },
     ],
   };
 
-  const manejarPresion = (id) => {
+  // Función para agregar un valor a la lista de opciones elegidas
+  const agregarValorALista = (value) => {
+    setOpcionesElegidas(prev => [...prev, value]); // Usar el valor anterior del estado para agregar el nuevo
+    console.log('Opciones elegidas:', [...opcionesElegidas, value]); // Imprimir la lista actualizada
+  };
+
+  const manejarPresion = (id, value) => {
     setOpcionesSeleccionadas(nuevasOpcionesPorServicio[id]);
+    agregarValorALista(value); // Agregar el valor a la lista usando la función
     setMostrarTarjetas(false);
   };
 
   const manejarRegresar = () => {
+    setOpcionesElegidas([]); // Vaciar la lista de opciones elegidas
+    console.log(opcionesElegidas); // Verificar que la lista está vacía
     setMostrarTarjetas(true);
-    setOpcionesSeleccionadas([]);
+    setOpcionesSeleccionadas([]); // Resetea las opciones seleccionadas
   };
 
   return (
@@ -52,7 +64,7 @@ export function Servicios() {
                 key={opcion.id}
                 text={opcion.text}
                 imageUrl={opcion.imageUrl}
-                onPress={() => manejarPresion(opcion.id)} // Pasar el id de la opción
+                onPress={() => manejarPresion(opcion.id, opcion.value)} // Pasar el id y value de la opción
               />
             ))}
           </>
@@ -63,7 +75,7 @@ export function Servicios() {
                 key={opcion.id}
                 text={opcion.text}
                 imageUrl={opcion.imageUrl}
-                onPress={() => console.log('Nueva opción presionada')}
+                onPress={() => agregarValorALista(opcion.value)} // Agregar el valor a la lista usando la función
               />
             ))}
             <Pressable onPress={manejarRegresar} style={styles.regresar}>
