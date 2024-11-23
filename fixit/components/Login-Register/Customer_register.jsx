@@ -5,7 +5,7 @@ import { View,StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router'
 import { Radio_Button } from './RadioButton';
 import ModalTerminos from './ModalTerminos'; // Importamos el modal
-import Globals from '../services/server/config_ip';
+import Globals from '../../services/server/config_ip';
 
 export function Customer_register() {
     const insets = useSafeAreaInsets();  

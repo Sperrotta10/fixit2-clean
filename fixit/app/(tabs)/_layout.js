@@ -1,63 +1,97 @@
-import { Stack, Tabs } from "expo-router";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Image } from 'react-native'; // Asegúrate de importar Image
+import { Stack, Tabs, useRouter } from 'expo-router';
+import { Image, Pressable, StyleSheet, Touchable } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-export default function TabsLayout() {   
-    const insets = useSafeAreaInsets();  
-    
+export default function TabsLayout() {
+    const insets = useSafeAreaInsets();
+    const router = useRouter(); // Obtener el objeto router
     return (
         <>
-            <Stack.Screen options={{headerBackVisible:false}}/>
-            
+            <Stack.Screen
+                options={{
+                    headerTitle: "FixIt", // Título del encabezado
+                    headerRight: () => (
+                        <Pressable onPress={() => router.push("/Perfil")}>
+                            <Image
+                            source={require('../../assets/user.png')} // Ruta de tu imagen
+                            style={styles.headerImage}
+                            
+                            />
+                        </Pressable>
+                    ),
+                    headerTitleAlign: 'center', // Centra el título
+                    headerStyle: {
+                        backgroundColor: 'white', // Fondo del encabezado
+                    },
+                }}
+            />
+
             <Tabs
-                sceneContainerStyle={{paddingBottom: insets.bottom, backgroundColor: 'white'}}
+                sceneContainerStyle={{ paddingBottom: insets.bottom, backgroundColor: 'white' }}
                 screenOptions={{
-                    headerShown: false,
-                    tabBarStyle: {paddingBottom:10, marginBottom: insets.bottom, height: 60, backgroundColor: 'white'},
-                    tabBarLabelStyle: {fontSize: 16, fontFamily: 'MadimiOne', color: '#162855'},
+                    headerShown: false, // Oculta el encabezado por defecto en las Tabs
+                    tabBarStyle: {
+                        paddingBottom: 10,
+                        marginBottom: insets.bottom,
+                        height: 60,
+                        backgroundColor: 'white',
+                    },
+                    tabBarLabelStyle: {
+                        fontSize: 16,
+                        fontFamily: 'MadimiOne',
+                        color: '#162855',
+                    },
                 }}
             >
-                
-                <Tabs.Screen 
+                <Tabs.Screen
                     name="Home"
                     options={{
                         tabBarLabel: 'Inicio',
                         tabBarIcon: () => (
-                            <Image 
-                                source={require('../../assets/home-icon.png')} // Ruta de tu imagen de inicio
-                                style={{ width: 24, height: 24 }} // Ajusta el tamaño según sea necesario
+                            <Image
+                                source={require('../../assets/casita.png')} // Ruta de tu imagen de inicio
+                                style={{ width: 24, height: 24 }}
                             />
                         ),
                     }}
                 />
 
-                <Tabs.Screen 
+                <Tabs.Screen
                     name="Services"
                     options={{
                         tabBarLabel: 'Servicios',
                         tabBarIcon: () => (
-                            <Image 
+                            <Image
                                 source={require('../../assets/bombilla.png')} // Ruta de tu imagen de servicios
-                                style={{ width: 24, height: 24 }} // Ajusta el tamaño según sea necesario
+                                style={{ width: 24, height: 24 }}
                             />
                         ),
                     }}
                 />
 
-                <Tabs.Screen 
+                <Tabs.Screen
                     name="Chat"
                     options={{
                         tabBarLabel: 'Mensajes',
                         tabBarIcon: () => (
-                            <Image 
-                                source={require('../../assets/conversacion.png')} // Ruta de tu imagen de servicios
-                                style={{ width: 24, height: 24 }} // Ajusta el tamaño según sea necesario
+                            <Image
+                                source={require('../../assets/conversacion.png')} // Ruta de tu imagen de mensajes
+                                style={{ width: 24, height: 24 }}
                             />
                         ),
                     }}
                 />
-
             </Tabs>
         </>
     );
-};
+}
+
+const styles = StyleSheet.create({
+    headerImage: {
+        width: 30,
+        height: 30,
+        marginBottom: 5, // Añade espacio entre la imagen y el borde inferior
+        borderRadius: 20, // Haz la imagen circular si es un avatar
+        marginRight: 10, // Añade espacio entre la imagen y el borde derecho
+    },
+});

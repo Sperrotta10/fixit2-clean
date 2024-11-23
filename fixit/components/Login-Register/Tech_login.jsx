@@ -9,7 +9,7 @@ export function Tech_Login() {
     return (
         <View style={{paddingRight: insets.right, paddingLeft: insets.left,gap:15}}>
             <View>
-                <Image source={require('../assets/LoginIMG.png')} style={{ width: 350, height: 200 }} />
+                <Image source={require('../../assets/LoginIMG.png')} style={{ width: 350, height: 200 }} />
             </View>
 
             <Text style={styles.text_Principal}>Inicio de Sesión</Text>

@@ -1,4 +1,4 @@
-import { Customer_register } from '../components/Customer_register.jsx';
+import { Customer_register } from '../components/Login-Register/Customer_register.jsx';
 
 
 export default function CRegister() {

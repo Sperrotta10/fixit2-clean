@@ -5,7 +5,7 @@ import { View,StyleSheet } from 'react-native';
 import { useRouter,useNavigationContainerRef } from 'expo-router'
 import { StackActions } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import Globals from '../services/server/config_ip';
+import Globals from '../../services/server/config_ip';
 
 
 export function LoginClient_1() {
@@ -118,7 +118,7 @@ export function LoginClient_1() {
     return (
         <View style={{paddingRight: insets.right, paddingLeft: insets.left,gap:15}}>
             <View>
-                <Image source={require('../assets/LoginIMG.png')} style={{ width: 350, height: 200 }} />
+                <Image source={require('../../assets/LoginIMG.png')} style={{ width: 350, height: 200 }} />
             </View>
 
             <Text style={styles.text_Principal}>Inicio de Sesión</Text>

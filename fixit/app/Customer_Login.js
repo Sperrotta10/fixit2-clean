@@ -1,4 +1,4 @@
-import { LoginClient_1 } from '../components/Customer_login.jsx';
+import { LoginClient_1 } from '../components/Login-Register/Customer_login.jsx';
 
 
 export default function nose() {

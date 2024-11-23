@@ -13,23 +13,23 @@ export function Servicios() {
   const [opcionesElegidas, setOpcionesElegidas] = useState([]);
 
   const opciones = [
-    { id: 1, text: 'Línea Blanca', value: 'linea_blanca', imageUrl: require('../assets/electrodomesticos.png') },
-    { id: 2, text: 'Tecnología', value: 'tecnologia', imageUrl: require('../assets/chat.png') },
-    { id: 3, text: 'Electrodomésticos', value: 'electrodomesticos', imageUrl: require('../assets/electrodomesticos.png') },
+    { id: 1, text: 'Línea Blanca', value: 'linea_blanca', imageUrl: require('../../assets/electrodomesticos.png') },
+    { id: 2, text: 'Tecnología', value: 'tecnologia', imageUrl: require('../../assets/chat.png') },
+    { id: 3, text: 'Electrodomésticos', value: 'electrodomesticos', imageUrl: require('../../assets/electrodomesticos.png') },
   ];
 
   const nuevasOpcionesPorServicio = {
     1: [
-      { id: 4, text: 'Instalación de Línea Blanca', value: 'instalacion_linea_blanca', imageUrl: require('../assets/chat.png') },
-      { id: 5, text: 'Reparación de Línea Blanca', value: 'reparacion_linea_blanca', imageUrl: require('../assets/chat.png') },
+      { id: 4, text: 'Instalación de Línea Blanca', value: 'instalacion_linea_blanca', imageUrl: require('../../assets/chat.png') },
+      { id: 5, text: 'Reparación de Línea Blanca', value: 'reparacion_linea_blanca', imageUrl: require('../../assets/chat.png') },
     ],
     2: [
-      { id: 6, text: 'Soporte Técnico', value: 'soporte_tecnico', imageUrl: require('../assets/chat.png') },
-      { id: 7, text: 'Venta de Accesorios', value: 'venta_accesorios', imageUrl: require('../assets/chat.png') },
+      { id: 6, text: 'Soporte Técnico', value: 'soporte_tecnico', imageUrl: require('../../assets/chat.png') },
+      { id: 7, text: 'Venta de Accesorios', value: 'venta_accesorios', imageUrl: require('../../assets/chat.png') },
     ],
     3: [
-      { id: 8, text: 'Asesoría en Compras', value: 'asesoria_compras', imageUrl: require('../assets/chat.png') },
-      { id: 9, text: 'Mantenimiento de Electrodomésticos', value: 'mantenimiento_electrodomesticos', imageUrl: require('../assets/chat.png') },
+      { id: 8, text: 'Asesoría en Compras', value: 'asesoria_compras', imageUrl: require('../../assets/chat.png') },
+      { id: 9, text: 'Mantenimiento de Electrodomésticos', value: 'mantenimiento_electrodomesticos', imageUrl: require('../../assets/chat.png') },
     ],
   };
 
@@ -80,7 +80,7 @@ export function Servicios() {
             ))}
             <Pressable onPress={manejarRegresar} style={styles.regresar}>
               <Image 
-                source={require('../assets/volver.png')} // Ruta de la imagen de la flecha hacia atrás
+                source={require('../../assets/volver.png')} // Ruta de la imagen de la flecha hacia atrás
                 style={styles.imagenRegresar}
                 resizeMode="fit"
               />

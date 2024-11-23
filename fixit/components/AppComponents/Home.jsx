@@ -1,7 +1,6 @@
 import { Text, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View,StyleSheet } from 'react-native';
-import { Stack } from 'expo-router';
  
 export function Home() {
  

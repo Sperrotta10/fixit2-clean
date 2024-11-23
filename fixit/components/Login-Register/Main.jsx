@@ -12,7 +12,7 @@ export function Main() {
         
     <View style={{paddingRight: insets.right, paddingLeft: insets.left,gap:20}}>
             <View>
-            <Image source={require('../assets/LoginIMG.png')} style={{ width: 350, height: 200 }} />
+            <Image source={require('../../assets/LoginIMG.png')} style={{ width: 350, height: 200 }} />
             </View>
 
             <Text style={styles.text_Principal}>Bienvenido a FixIt</Text>

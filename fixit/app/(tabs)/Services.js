@@ -1,4 +1,4 @@
-import { Servicios } from '../../components/Services';
+import { Servicios } from '../../components/AppComponents/Services';
 
 
 export  default function home() {
