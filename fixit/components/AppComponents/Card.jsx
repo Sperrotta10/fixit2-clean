@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Image, StyleSheet, Pressable } from 'react-native';
+import { Text, Image, StyleSheet, Pressable } from 'react-native';
 
 export function CuadroConTextoImagen({ text, imageUrl, onPress }) {
   return (

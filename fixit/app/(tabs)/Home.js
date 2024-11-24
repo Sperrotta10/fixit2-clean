@@ -1,4 +1,4 @@
-import { Home } from '../../components/AppComponents/Home';
+import { Home } from '../../components/AppComponents/Inicio/Home';
 
 
 export  default function home() {

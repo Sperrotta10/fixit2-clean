@@ -13,7 +13,7 @@ export function Servicios() {
   const [opcionesElegidas, setOpcionesElegidas] = useState([]);
 
   const opciones = [
-    { id: 1, text: 'Línea Blanca', value: 'linea_blanca', imageUrl: require('../../assets/electrodomesticos.png') },
+    { id: 1, text: 'Línea Blanca', value: 'linea_blanca', imageUrl: require('../../assets/lineablanca.png') },
     { id: 2, text: 'Tecnología', value: 'tecnologia', imageUrl: require('../../assets/chat.png') },
     { id: 3, text: 'Electrodomésticos', value: 'electrodomesticos', imageUrl: require('../../assets/electrodomesticos.png') },
   ];

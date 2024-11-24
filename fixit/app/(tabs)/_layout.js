@@ -1,5 +1,5 @@
 import { Stack, Tabs, useRouter } from 'expo-router';
-import { Image, Pressable, StyleSheet, Touchable } from 'react-native';
+import { Image, Pressable, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function TabsLayout() {
