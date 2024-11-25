@@ -45,7 +45,6 @@ export function LoginClient_1() {
         console.log(datos_cliente);
 
         try{
-
             const response = await fetch(`http://${IP}:${PORT}/login`,{
                 method : 'POST',
                 headers : {
