@@ -1,6 +1,7 @@
 import { Text, ScrollView, Image, Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View, StyleSheet } from 'react-native';
+import { useRouter } from 'expo-router';
 
 
 const Elemento = ({ content,imageUrl,onPress }) => {
@@ -35,6 +36,8 @@ const PerfilCard = ({ Nombre,imageUrl }) => {
 };
 
 export function Perfil() {
+    const router = useRouter();
+
   const insets = useSafeAreaInsets();
 
   return (
@@ -56,7 +59,7 @@ export function Perfil() {
         <Elemento
           content="Editar Perfil"
           imageUrl={require('../../../assets/editing.png')}
-          onPress={() => console.log('Perfil')}
+          onPress={() => router.push('/EditarPerfil')}
 
         />
 
