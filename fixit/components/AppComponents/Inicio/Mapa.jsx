@@ -73,7 +73,7 @@ export function Mapa() {
           >
             <Callout>
               <View style={{ padding: 10 }}>
-                <Text style={{ fontSize: 24 }}>Hello</Text>
+                <Text style={{ fontSize: 24 }}>Técnico</Text>
               </View>
             </Callout>
           </Marker>
