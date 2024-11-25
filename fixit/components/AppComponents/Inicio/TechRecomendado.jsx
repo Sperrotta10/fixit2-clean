@@ -40,15 +40,12 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: 'row', // Coloca los elementos en fila
     alignItems: 'center',
-    backgroundColor: '#f9f9f9',
+    backgroundColor: '#fff',
     borderRadius: 10,
     padding: 10,
     marginVertical: 8,
     marginHorizontal: 20,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
+   
     elevation: 3,
   },
   profileImage: {

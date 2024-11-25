@@ -13,7 +13,7 @@ export default function TabsLayout() {
                     headerRight: () => (
                         <Pressable onPress={() => router.push("/Perfil")}>
                             <Image
-                            source={require('../../assets/user.png')} // Ruta de tu imagen
+                            source={require('../../assets/shinji.jpg')} // Ruta de tu imagen
                             style={styles.headerImage}
                             
                             />
@@ -22,6 +22,7 @@ export default function TabsLayout() {
                     headerTitleAlign: 'center', // Centra el título
                     headerStyle: {
                         backgroundColor: 'white', // Fondo del encabezado
+                        justifyContent: 'center', // Centra los elementos del encabezado
                     },
                 }}
             />
@@ -88,8 +89,8 @@ export default function TabsLayout() {
 
 const styles = StyleSheet.create({
     headerImage: {
-        width: 30,
-        height: 30,
+        width: 40,
+        height: 40,
         marginBottom: 5, // Añade espacio entre la imagen y el borde inferior
         borderRadius: 20, // Haz la imagen circular si es un avatar
         marginRight: 10, // Añade espacio entre la imagen y el borde derecho
