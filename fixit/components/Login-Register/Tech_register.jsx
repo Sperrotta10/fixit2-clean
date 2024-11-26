@@ -44,6 +44,7 @@ export function Tech_register() {
         { id: 3, nombre: 'Reparación de electrodomésticos' },
     ];
 
+    // funcion para abrir la modal
     function modal(num) {
         setTipo(num);  
         setModalVisible(true);  
@@ -54,6 +55,8 @@ export function Tech_register() {
         router.push('/Tech_Login'); 
     };
 
+
+    // funcion para gestionar el register de un tecnico
     const handleRegister = () => {
         if (!formData.nombre || !formData.apellido || !formData.email || !formData.password || !formData.empresa || !formData.cargo) {
             Alert.alert('Error', 'Todos los campos son obligatorios.');
@@ -123,10 +126,17 @@ export function Tech_register() {
                         </TouchableOpacity>
                     ))}
 
-                    <TouchableOpacity style={styles.button} onPress={() => setStep(3)}>
-                        <Text style={styles.buttonText}>Siguiente</Text>
-                    </TouchableOpacity>
+                    <View style={styles.buttonContainer}>
+                        
+                        <TouchableOpacity style={styles.button_volver} onPress={() => setStep(1)}>
+                            <Text style={styles.buttonText}>Volver al Paso 1</Text>
+                        </TouchableOpacity>
 
+                        <TouchableOpacity style={styles.button} onPress={() => setStep(3)}>
+                            <Text style={styles.buttonText}>Siguiente</Text>
+                        </TouchableOpacity>
+                        
+                    </View>
                     
                 </View>
             )}
@@ -157,9 +167,16 @@ export function Tech_register() {
                         </View>
                     </View>
 
-                    <TouchableOpacity style={styles.button} onPress={handleRegister}>
-                        <Text style={styles.buttonText}>Registrarse</Text>
-                    </TouchableOpacity>
+                    <View style={styles.buttonContainer}>
+                        
+                        <TouchableOpacity style={styles.button_volver} onPress={() => setStep(2)}>
+                            <Text style={styles.buttonText}>Volver al Paso 2</Text>
+                        </TouchableOpacity>
+
+                        <TouchableOpacity style={styles.button} onPress={handleRegister}>
+                            <Text style={styles.buttonText}>Registrarse</Text>
+                        </TouchableOpacity>
+                    </View>
                     
                     <ModalTerminos 
                         modalVisible={modalVisible} 
@@ -228,6 +245,25 @@ const styles = StyleSheet.create({
         alignSelf: 'flex-end',  // Ubica el botón a la derecha
         marginTop: 30, // Aumento el espacio superior para separar del campo anterior
     },
+    button_volver: { 
+        backgroundColor: '#216EEF',
+        borderRadius: 10, 
+        width: 140,
+        height: 40,
+        alignContent: 'center',
+        justifyContent: 'center',
+        alignItems: 'center',
+        borderColor: '#216EEF',
+        borderWidth: 1.5,
+        alignSelf: 'flex-start',  // Ubica el botón a la derecha
+        marginTop: 30, // Aumento el espacio superior para separar del campo anterior
+    },
+    buttonContainer: {
+        flexDirection: 'row',  // Alinea los botones en una fila
+        justifyContent: 'space-between', // Asegura que los botones tengan espacio entre ellos
+        marginTop: 20, // Espacio entre los campos de entrada y los botones
+        paddingHorizontal: 20,  // Agrega un poco de espacio lateral
+    },    
     buttonText: { 
         color: '#fff', 
         fontSize: 16, 
