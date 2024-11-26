@@ -2,7 +2,7 @@ import { Text, TextInput, Pressable, Alert } from 'react-native';
 import React, { useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View,StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router'
+import { useRouter } from 'expo-router';
 import { Radio_Button } from './RadioButton';
 import ModalTerminos from './ModalTerminos'; // Importamos el modal
 import Globals from '../../services/server/config_ip';

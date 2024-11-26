@@ -6,7 +6,7 @@ CREATE TABLE Usuarios (
     Nombre VARCHAR(100),
     Apellido VARCHAR(100),
     Email VARCHAR(150) UNIQUE,
-    Contraseña VARCHAR(255),
+    password VARCHAR(255),
     Telefono VARCHAR(15),
     Direccion VARCHAR(255),
     Rol ENUM('usuario', 'tecnico')
@@ -18,7 +18,7 @@ CREATE TABLE Tecnicos (
     ID_Usuario INT, -- Foreign key hacia Usuarios
     Especializaciones TEXT,
     Certificaciones TEXT,
-    Anos_exp INT,
+    years_exp INT,
     FOREIGN KEY (ID_Usuario) REFERENCES Usuarios(ID_Usuario)
 );
 
