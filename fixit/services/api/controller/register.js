@@ -5,12 +5,12 @@ const create_register = async (req,res) => {
 
     try{
         console.log(req.body);
-        const {nombre, email, telefono, password} = req.body;
+        const {nombre, apellido, email, password, telefono} = req.body;
 
         // conexion a la base de datos
         const connetion = await establecer_conexion();
 
-        const [user] = await connetion.query("SELECT * FROM register WHERE email = ?;", [email])
+        const [user] = await connetion.query("SELECT * FROM Usuarios WHERE email = ?;", [email])
 
         if(user.length > 0) return res.status(400).json({message : "Este email ya esta registrado"});
 
@@ -22,7 +22,7 @@ const create_register = async (req,res) => {
 
         try {
 
-            const resultado = await connetion.query('INSERT INTO register (nombre,email,telefono,password) VALUES (?,?,?,?)', [nombre,email,telefono,hash])
+            const resultado = await connetion.query('INSERT INTO Usuarios (nombre,apellido,email,password,telefono,direccion,rol) VALUES (?,?,?,?,?,?,?)', [nombre, apellido, email, hash, telefono, "Valencia", "usuario"])
         
 
             // indicamos el status de la respuesta
@@ -40,11 +40,8 @@ const create_register = async (req,res) => {
 
 }
 
-const obtener = (req,res) => {
-    res.send("Hola como estas");
-};
+
 
 module.exports = {
-    create_register,
-    obtener
+    create_register
 };

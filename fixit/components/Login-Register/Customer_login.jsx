@@ -45,8 +45,6 @@ export function LoginClient_1() {
         console.log(datos_cliente);
 
         try{
-            
-            
             const response = await fetch(`http://${IP}:${PORT}/login`,{
                 method : 'POST',
                 headers : {
@@ -97,24 +95,6 @@ export function LoginClient_1() {
         }
     };
     
-    // Función para obtener el token
-    const getToken = async () => {
-        try {
-            return await AsyncStorage.getItem('userToken');
-        } catch (e) {
-            console.error('Error al obtener el token:', e);
-            return null;
-        }
-    };
-    
-    // Función para eliminar el token
-    const removeToken = async () => {
-        try {
-            await AsyncStorage.removeItem('userToken');
-        } catch (e) {
-            console.error('Error al eliminar el token:', e);
-        }
-    };
 
     return (
         <View style={{paddingRight: insets.right, paddingLeft: insets.left,gap:15}}>

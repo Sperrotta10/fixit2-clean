@@ -1,10 +1,101 @@
-import { Text, Image, TextInput, Pressable } from 'react-native';
+import { Text, Image, TextInput, Pressable, Alert } from 'react-native';
+import React, { useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useRouter,useNavigationContainerRef } from 'expo-router'
+import { StackActions } from '@react-navigation/native';
 import { View,StyleSheet } from 'react-native';
-import { Link } from 'expo-router'
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import Globals from '../../services/server/config_ip';
 
 export function Tech_Login() {
     const insets = useSafeAreaInsets();  
+    const rootNavigation = useNavigationContainerRef();
+
+    // entrada de datos
+    const [email, set_email] = useState("");
+    const [password, set_password] = useState("");
+
+    // obtenemos config para las fetch
+    const IP = Globals.getIp();
+    const PORT = Globals.getPort();
+
+
+    const router = useRouter(); // Usa useRouter para la navegación
+
+    // navegation al home
+    const navigate = () => {
+	    rootNavigation.dispatch(StackActions.popToTop());
+	    router.replace('/(tabs)/Home');
+    };
+
+
+    // funcion para navegar a la pagina de register del cliente
+    const handleNavigate = () => {
+        router.push('/Tech_register'); // Navegar a la nueva página
+    };
+
+
+
+    const login_tecnico = async () => {
+
+        const datos_cliente = {
+            email : email,
+            password : password,
+        }
+
+        console.log(datos_cliente);
+
+        try{
+            const response = await fetch(`http://${IP}:${PORT}/login`,{
+                method : 'POST',
+                headers : {
+                    'Content-Type': 'application/json',
+                },
+                body : JSON.stringify(datos_cliente),
+            })
+
+            if(!response.ok){
+                if (response.status === 404) {
+                    console.log(`La URL http://${IP}:${PORT}/login no se encontró.`);
+                    Alert.alert("Error al Logearse");
+                } else {
+                    Alert.alert("Error","Ha ocurrido un error al Logearse.");
+                    throw new Error(`Error en la solicitud: ${response.status}`);
+                }
+                return
+            } else {
+
+                try {
+                    const data = await response.json();
+                    const { token } = data;
+
+                    // Guardar el token en AsyncStorage
+                    saveToken(token);
+
+                    console.log("Login Exitoso!", token);
+                    Alert.alert("Exito", "Login Exitoso");
+                    navigate();
+                    
+                } catch (error) {
+                    console.error("Error al hacer login", error);
+                }
+
+            }
+
+        } catch(error) {
+            console.log("Error en el login.", error);
+        }
+    }
+
+    // Función para guardar el token
+    const saveToken = async (token) => {
+        try {
+            await AsyncStorage.setItem('userToken', token);
+        } catch (e) {
+            console.error('Error al guardar el token:', e);
+        }
+    };
+
 
     return (
         <View style={{paddingRight: insets.right, paddingLeft: insets.left,gap:15}}>
@@ -17,29 +108,39 @@ export function Tech_Login() {
             <View style={{gap:15,alignItems:'flex-start'}}>
                 <TextInput 
                     style={styles.input}
-                    placeholder='Nombre de Usuario/Correo Electronico'
+                    placeholder='Correo Electronico'
                     keyboardType='email-address'
+                    value = {email}
+                    onChangeText = {set_email}
                 >
                 </TextInput>
 
                 <TextInput 
                     style={styles.input}
                     placeholder='Contraseña'
-                    secureTextEntry={true}                >
+                    secureTextEntry={true} 
+                    value = {password}
+                    onChangeText = {set_password}               >
                 </TextInput>                
             
                 <View style={{marginLeft:30}}>
                     <Text style={styles.text_Secundario}>No tienes cuenta? 
-                        <Link asChild style={{color:'#216EEF',opacity:1}} href={'/Tech_register'}>
-                            <Text> Crea una nueva</Text>
-                        </Link>
+                        
+                        <Text
+                            onPress={handleNavigate} // Cambiar a onPress
+                            style={{ color: '#216EEF', opacity: 1 }}
+                        > 
+                        Crea una nueva
+                        </Text>
+                        
                     </Text>
                 </View>
+                
             </View>
             
-            <View style={{alignItems:'flex-end',marginRight:30,marginTop:80}}>
-                <Link asChild href={"/home"}>
+            <View style={{alignItems:'flex-end',marginRight:30,paddingTop:insets.top}}>
                         <Pressable
+                        onPress={login_tecnico}
                         style={{backgroundColor: '#216EEF', borderRadius: 10, width: 140,height:40,alignContent:'center',justifyContent:'center',alignItems:'center', borderColor:'#216EEF', borderWidth: 1.5}} 
                         >
                             <Text 
@@ -47,7 +148,6 @@ export function Tech_Login() {
                                 Iniciar Sesión
                             </Text>
                         </Pressable>
-                </Link>
             </View>
             
     </View>

@@ -2,7 +2,7 @@ import { Text, ScrollView, Image, Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
-
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const Elemento = ({ content,imageUrl,onPress }) => {
   return (
@@ -35,10 +35,26 @@ const PerfilCard = ({ Nombre,imageUrl }) => {
     );
 };
 
+
+
 export function Perfil() {
     const router = useRouter();
 
   const insets = useSafeAreaInsets();
+
+
+  const cerrar_seccion = async () => {
+    try {
+      // Eliminar el token del almacenamiento local
+      await AsyncStorage.removeItem('userToken');
+  
+      // Redirigir al usuario al login
+      router.replace('/index'); // arreglar la navegacion (Manu xd)
+  
+    } catch (error) {
+      console.error("Error al cerrar sesión:", error);
+    }
+  }
 
   return (
     <View
@@ -73,7 +89,7 @@ export function Perfil() {
         <Elemento
           content="Cerrar Sesión"
           imageUrl={require('../../../assets/logout.png')}
-          onPress={() => console.log('Cerrar Sesion')}
+          onPress={cerrar_seccion}
 
         />
 
