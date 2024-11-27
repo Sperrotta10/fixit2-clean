@@ -17,7 +17,7 @@ const create_login = async (req,res) => {
         const connetion = await establecer_conexion();
 
         // buscamos por el email de usuario para asi obtener su password
-        const [user] = await connetion.query("SELECT * FROM register WHERE email = ?;", [email])
+        const [user] = await connetion.query("SELECT * FROM Usuarios WHERE email = ?;", [email])
 
         if(user.length > 0){
 
@@ -74,13 +74,4 @@ const validarToken = (req, res) => {
 };
 
 
-const obtener_datos = async (req, res) => {
-    const consulta = 'SELECT * FROM register';
-    const connetion = await establecer_conexion();
-
-    const response = await connetion.query(consulta);
-    res.json(response);
-};
-
-
-module.exports = {create_login, obtener_datos, validarToken};
+module.exports = {create_login, validarToken};

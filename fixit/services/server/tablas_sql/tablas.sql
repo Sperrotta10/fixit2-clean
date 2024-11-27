@@ -2,24 +2,24 @@ CREATE DATABASE fixit;
 use fixit;
 
 CREATE TABLE Usuarios (
-    ID_Usuario INT PRIMARY KEY AUTO_INCREMENT,
-    Nombre VARCHAR(100),
-    Apellido VARCHAR(100),
-    Email VARCHAR(150) UNIQUE,
+    id_usuario INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(100),
+    apellido VARCHAR(100),
+    email VARCHAR(150) UNIQUE,
     password VARCHAR(255),
-    Telefono VARCHAR(15),
-    Direccion VARCHAR(255),
-    Rol ENUM('usuario', 'tecnico')
+    telefono VARCHAR(15),
+    direccion VARCHAR(255),
+    rol ENUM('usuario', 'tecnico')
 );
 
 
 CREATE TABLE Tecnicos (
-    ID_Tecnico INT PRIMARY KEY AUTO_INCREMENT,
-    ID_Usuario INT, -- Foreign key hacia Usuarios
-    Especializaciones TEXT,
-    Certificaciones TEXT,
+    id_tecnico INT PRIMARY KEY AUTO_INCREMENT,
+    id_usuario INT, -- Foreign key hacia Usuarios
+    especializaciones TEXT,
+    certificaciones TEXT,
     years_exp INT,
-    FOREIGN KEY (ID_Usuario) REFERENCES Usuarios(ID_Usuario)
+    FOREIGN KEY (id_usuario) REFERENCES Usuarios(id_usuario)
 );
 
 
@@ -31,60 +31,60 @@ CREATE TABLE Categoria (
 
 
 CREATE TABLE TecnicoCategoria (
-    ID_Tecnico INT NOT NULL,
-    ID_Categoria INT NOT NULL,
-    PRIMARY KEY (ID_Tecnico, ID_Categoria),
-    FOREIGN KEY (ID_Tecnico) REFERENCES Tecnicos(ID_Tecnico),
-    FOREIGN KEY (ID_Categoria) REFERENCES Categoria(ID_Categoria)
+    id_tecnico INT NOT NULL,
+    id_categoria INT NOT NULL,
+    PRIMARY KEY (id_tecnico, id_categoria),
+    FOREIGN KEY (id_tecnico) REFERENCES Tecnicos(id_tecnico),
+    FOREIGN KEY (id_categoria) REFERENCES Categoria(id_categoria)
 );
 
 
 CREATE TABLE ExperienciaLaboral (
-    ID_Experiencia INT PRIMARY KEY AUTO_INCREMENT,
-    ID_Tecnico INT NOT NULL,
-    Empresa VARCHAR(150),
-    Cargo VARCHAR(100),
-    Descripcion TEXT,
-    Fecha_inicio DATE,
-    Fecha_fin DATE,
-    FOREIGN KEY (ID_Tecnico) REFERENCES Tecnicos(ID_Tecnico)
+    id_experiencia INT PRIMARY KEY AUTO_INCREMENT,
+    id_tecnico INT NOT NULL,
+    empresa VARCHAR(150),
+    cargo VARCHAR(100),
+    descripcion TEXT,
+    fecha_inicio DATE,
+    fecha_fin DATE,
+    FOREIGN KEY (id_tecnico) REFERENCES Tecnicos(id_tecnico)
 );
 
 
 CREATE TABLE SolicitudesServicio (
-    ID_Request INT PRIMARY KEY AUTO_INCREMENT,
-    ID_Usuario INT NOT NULL,
-    ID_Tecnico INT,
-    Tipo_Servicio VARCHAR(100),
-    Tipo_Aparato VARCHAR(100),
-    Descripcion_problema TEXT,
-    Fecha_solicitud DATETIME NOT NULL,
-    Estado_servicio ENUM('pendiente', 'en proceso', 'completado') DEFAULT 'pendiente',
-    Hora_servicio TIME,
-    Calificaciones INT CHECK (Calificaciones BETWEEN 1 AND 5),
-    Estatus_servicio ENUM('abierto', 'cerrado') DEFAULT 'abierto',
-    FOREIGN KEY (ID_Usuario) REFERENCES Usuarios(ID_Usuario),
-    FOREIGN KEY (ID_Tecnico) REFERENCES Tecnicos(ID_Tecnico)
+    id_request INT PRIMARY KEY AUTO_INCREMENT,
+    id_usuario INT NOT NULL,
+    id_tecnico INT,
+    tipo_servicio VARCHAR(100),
+    tipo_aparato VARCHAR(100),
+    descripcion_problema TEXT,
+    fecha_solicitud DATETIME NOT NULL,
+    estado_servicio ENUM('pendiente', 'en proceso', 'completado') DEFAULT 'pendiente',
+    hora_servicio TIME,
+    calificaciones INT CHECK (calificaciones BETWEEN 1 AND 5),
+    estatus_servicio ENUM('abierto', 'cerrado') DEFAULT 'abierto',
+    FOREIGN KEY (id_usuario) REFERENCES Usuarios(id_usuario),
+    FOREIGN KEY (id_tecnico) REFERENCES Tecnicos(id_tecnico)
 );
 
 
 CREATE TABLE Facturas (
-    ID_Factura INT PRIMARY KEY AUTO_INCREMENT,
-    ID_Request INT NOT NULL,
-    Monto DECIMAL(10, 2) NOT NULL,
-    Fecha_emision DATETIME NOT NULL,
-    FOREIGN KEY (ID_Request) REFERENCES SolicitudesServicio(ID_Request)
+    id_factura INT PRIMARY KEY AUTO_INCREMENT,
+    id_request INT NOT NULL,
+    monto DECIMAL(10, 2) NOT NULL,
+    fecha_emision DATETIME NOT NULL,
+    FOREIGN KEY (id_request) REFERENCES SolicitudesServicio(id_request)
 );
 
 
 CREATE TABLE Transacciones (
-    ID_Transaccion INT PRIMARY KEY AUTO_INCREMENT,
-    ID_Factura INT NOT NULL,
-    Monto DECIMAL(10, 2) NOT NULL,
-    Metodo_pago ENUM('tarjeta', 'transferencia', 'efectivo') NOT NULL,
-    Estado_pago ENUM('pendiente', 'completado', 'fallido') DEFAULT 'pendiente',
-    Fecha_transaccion DATETIME NOT NULL,
-    FOREIGN KEY (ID_Factura) REFERENCES Facturas(ID_Factura)
+    id_transaccion INT PRIMARY KEY AUTO_INCREMENT,
+    id_factura INT NOT NULL,
+    monto DECIMAL(10, 2) NOT NULL,
+    metodo_pago ENUM('tarjeta', 'transferencia', 'efectivo') NOT NULL,
+    estado_pago ENUM('pendiente', 'completado', 'fallido') DEFAULT 'pendiente',
+    fecha_transaccion DATETIME NOT NULL,
+    FOREIGN KEY (id_factura) REFERENCES Facturas(id_factura)
 );
 
 
@@ -104,6 +104,7 @@ VALUES
 INSERT INTO Categoria (Nombre, Descripcion)
 VALUES 
     ('Electricidad', 'Servicios relacionados con instalaciones y reparaciones eléctricas'),
+    ('Reparación Dispositicos tecnologicos', 'Reparación de todo tipo de dispositivos');
     ('Reparación de electrodomésticos', 'Reparación de todo tipo de electrodomésticos');
 
 -- Relacionar Técnico con Categorías:
