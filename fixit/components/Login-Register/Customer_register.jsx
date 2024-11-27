@@ -13,10 +13,12 @@ export function Customer_register() {
     const [tipo, setTipo] = useState(1);  // Cambiamos 'var tipo' a un estado
 
     // entrada de datos
-    const [nombre_user, set_nombre_user] = useState("");
+    const [nombre, set_nombre] = useState("");
+    const [apellido, set_apellido] = useState("");
     const [email, set_email] = useState("");
     const [telefono, set_telefono] = useState("");
     const [password, set_password] = useState("");
+    const [direccion, set_direccion] = useState("");
 
     // estados para los radio buttons
     const [acceptedTerms, setAcceptedTerms] = useState(false);
@@ -43,10 +45,12 @@ export function Customer_register() {
     const register_cliente = async () => {
 
         const datos_cliente = {
-            nombre : nombre_user,
+            nombre : nombre,
+            apellido : apellido,
             email : email,
-            telefono : telefono,
-            password : password
+            password : password,
+            telefono : telefono
+            
         }
 
         console.log(`http://${IP}:${PORT}/register`);
@@ -96,9 +100,15 @@ export function Customer_register() {
             <View style={{gap:15,alignItems:'flex-start'}}>
                 <TextInput 
                     style={styles.input}
-                    placeholder='Nombre de Usuario'
-                    value = {nombre_user}
-                    onChangeText = {set_nombre_user}
+                    placeholder='Nombre'
+                    value = {nombre}
+                    onChangeText = {set_nombre}
+                />
+                <TextInput 
+                    style={styles.input}
+                    placeholder='Apellido'
+                    value = {apellido}
+                    onChangeText = {set_apellido}
                 />
                 <TextInput 
                     style={styles.input}
@@ -109,19 +119,20 @@ export function Customer_register() {
                 />
                 <TextInput 
                     style={styles.input}
+                    placeholder='Contraseña'
+                    secureTextEntry={true}
+                    value = {password}
+                    onChangeText = {set_password}
+                />
+                <TextInput 
+                    style={styles.input}
                     placeholder='Numero Telefónico'
                     keyboardType='phone-pad'
                     value = {telefono}
                     onChangeText = {set_telefono}
                 />
-                <TextInput 
-                    style={styles.input}
-                    placeholder='Contraseña'
-                    secureTextEntry={true}
-                    value = {password}
-                    onChangeText = {set_password}
-                />                
-            
+        
+                    
                 <View style={{marginLeft:insets.top}}>
                     <Text style={styles.text_Secundario}>¿Ya tienes cuenta? 
                         
@@ -152,7 +163,7 @@ export function Customer_register() {
                 <Pressable
                     onPress={register_cliente}
                     style={{backgroundColor: '#216EEF', borderRadius: 10, width: 140,height:40,alignContent:'center',justifyContent:'center',alignItems:'center', borderColor:'#216EEF', borderWidth: 1.5}} 
-                    disabled={!acceptedTerms || !acceptedPrivacy || nombre_user === '' || email === '' || telefono === '' || password === ''}
+                    disabled={!acceptedTerms || !acceptedPrivacy || nombre === '' || email === '' || telefono === '' || password === ''}
                 >
                     <Text 
                         style={{color:'white', alignContent:'center',justifyContent:'center',fontFamily:'MadimiOne',letterSpacing:0.2,fontSize:15}}>
