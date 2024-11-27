@@ -1,15 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Alert, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import MapView, { Callout, Marker, PROVIDER_GOOGLE, Region } from 'react-native-maps';
+import MapView, { Callout, Marker, PROVIDER_GOOGLE, Region, Polygon} from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from 'expo-router';
 import { markers } from '../../../assets/markers';  // Asegúrate de tener tus datos de marcador en este archivo
+import Anuncio from './Anuncio';
+import { MejoresTecnicos } from './TecnicosdelMes';
 
 const INITIAL_REGION = {
   latitude: 10.2,
   longitude: -68,
-  latitudeDelta: 0.07,
-  longitudeDelta: 0.07
+  latitudeDelta: 0.05,
+  longitudeDelta: 0.05,
 };
 
 export function Mapa() {
@@ -26,28 +28,18 @@ export function Mapa() {
             <Text>Focus</Text>
           </View>
         </TouchableOpacity>
-      )
+      ),
     });
   }, []);
 
-  // Función para hacer zoom en un lugar específico
   const focusMap = () => {
-    const GreenBayStadium = {
-      latitude: 44.5013,
-      longitude: -88.0622,
-      latitudeDelta: 0.1,
-      longitudeDelta: 0.1
-    };
-
-    mapRef.current?.animateToRegion(GreenBayStadium);
+    mapRef.current?.animateToRegion(INITIAL_REGION);
   };
 
-  // Maneja la selección de un marcador
   const onMarkerSelected = (marker) => {
-    Alert.alert(marker.name);
+    console.log("Marker seleccionado:", marker.name);
   };
 
-  // Callback para cuando la región cambia
   const onRegionChange = (region) => {
     console.log(region);
   };
@@ -67,13 +59,16 @@ export function Mapa() {
         {markers.map((marker, index) => (
           <Marker
             key={index}
-            title={marker.name}
-            coordinate={marker}
+            coordinate={{
+              latitude: marker.latitude,
+              longitude: marker.longitude,
+            }}
             onPress={() => onMarkerSelected(marker)}
           >
             <Callout>
-              <View style={{ padding: 10 }}>
-                <Text style={{ fontSize: 24 }}>Técnico</Text>
+              <View style={styles.calloutContainer}>
+                <Text style={styles.calloutTitle}>{marker.name}</Text>
+                <MejoresTecnicos />
               </View>
             </Callout>
           </Marker>
@@ -88,7 +83,22 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   map: {
-    width: '100%',
-    height: '100%',
+    width: "100%",
+    height: "100%",
+  },
+  calloutContainer: {
+    width: 200, // Ajusta el tamaño del cuadro del callout
+    padding: 10,
+    backgroundColor: "white",
+    borderRadius: 10,
+    shadowColor: "#000",
+    shadowOpacity: 0.25,
+    shadowRadius: 3.5,
+    elevation: 5,
+  },
+  calloutTitle: {
+    fontSize: 16,
+    fontWeight: "bold",
+    marginBottom: 10,
   },
 });
