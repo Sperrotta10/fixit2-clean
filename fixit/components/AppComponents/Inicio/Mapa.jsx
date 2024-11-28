@@ -1,10 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Alert, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, StyleSheet, Text, TouchableOpacity, View, Modal, ScrollView} from 'react-native';
 import MapView, { Callout, Marker, PROVIDER_GOOGLE, Region, Polygon} from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from 'expo-router';
 import { markers } from '../../../assets/markers';  // Asegúrate de tener tus datos de marcador en este archivo
-import Anuncio from './Anuncio';
 import { MejoresTecnicos } from './TecnicosdelMes';
 
 const INITIAL_REGION = {
@@ -16,7 +15,21 @@ const INITIAL_REGION = {
 
 export function Mapa() {
   const insets = useSafeAreaInsets();
-  const mapRef = useRef(null);
+  const mapRef = useRef(null); 
+
+  // Estado para manejar el modal
+  const [isModalVisible, setModalVisible] = useState(false);
+  const [selectedMarker, setSelectedMarker] = useState(null);
+
+  const onMarkerSelected = (marker) => {
+    setSelectedMarker(marker); // Guardar datos del marcador seleccionado
+    setModalVisible(true); // Mostrar el modal
+  };
+
+  const closeModal = () => {
+    setModalVisible(false); // Ocultar el modal
+    setSelectedMarker(null); // Limpiar el marcador seleccionado
+  };
   const navigation = useNavigation();
 
   // Configuración para el botón de navegación
@@ -36,10 +49,6 @@ export function Mapa() {
     mapRef.current?.animateToRegion(INITIAL_REGION);
   };
 
-  const onMarkerSelected = (marker) => {
-    console.log("Marker seleccionado:", marker.name);
-  };
-
   const onRegionChange = (region) => {
     console.log(region);
   };
@@ -53,7 +62,7 @@ export function Mapa() {
         showsMyLocationButton
         provider={PROVIDER_GOOGLE}
         ref={mapRef}
-        onRegionChangeComplete={onRegionChange}
+        //onRegionChangeComplete={onRegionChange}
       >
         {/* Agregar marcadores */}
         {markers.map((marker, index) => (
@@ -64,16 +73,32 @@ export function Mapa() {
               longitude: marker.longitude,
             }}
             onPress={() => onMarkerSelected(marker)}
-          >
-            <Callout>
-              <View style={styles.calloutContainer}>
-                <Text style={styles.calloutTitle}>{marker.name}</Text>
-                <MejoresTecnicos />
-              </View>
-            </Callout>
-          </Marker>
+          />
         ))}
       </MapView>
+      {/* Modal para mostrar la información */}
+      <Modal
+        visible={isModalVisible}
+        transparent={true}
+        animationType="slide"
+        onRequestClose={closeModal}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContainer}>
+            {/* ScrollView para permitir desplazamiento */}
+            <ScrollView contentContainerStyle={styles.scrollContent}>
+              <MejoresTecnicos />
+              <Text style={styles.modalTitle}>
+                {selectedMarker?.name || "Sin nombre"}
+              </Text>
+            </ScrollView>
+            {/* Botón de cierre fuera del ScrollView */}
+            <TouchableOpacity style={styles.closeButton} onPress={closeModal}>
+              <Text style={styles.closeButtonText}>Cerrar</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -86,19 +111,76 @@ const styles = StyleSheet.create({
     width: "100%",
     height: "100%",
   },
-  calloutContainer: {
-    width: 200, // Ajusta el tamaño del cuadro del callout
-    padding: 10,
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  modalContainer: {
+    width: "90%",
+    padding: 20,
     backgroundColor: "white",
     borderRadius: 10,
     shadowColor: "#000",
-    shadowOpacity: 0.25,
-    shadowRadius: 3.5,
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
     elevation: 5,
   },
-  calloutTitle: {
-    fontSize: 16,
+  modalTitle: {
+    fontSize: 18,
     fontWeight: "bold",
-    marginBottom: 10,
+    marginBottom: 550,
+  },
+  closeButton: {
+    marginTop: 20,
+    alignSelf: "center",
+    padding: 10,
+    backgroundColor: "#007BFF",
+    borderRadius: 5,
+  },
+  closeButtonText: {
+    color: "white",
+    fontWeight: "bold",
+  },
+
+  container: {
+    flex: 1,
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  modalContainer: {
+    width: "90%",
+    maxHeight: "80%", // Asegura que el modal no ocupe toda la pantalla
+    padding: 20,
+    backgroundColor: "white",
+    borderRadius: 10,
+    shadowColor: "#000",
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
+    elevation: 5,
+  },
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: "bold",
+    marginBottom: 15,
+  },
+  scrollContent: {
+    paddingBottom: 20, // Espacio adicional para evitar que el contenido quede cortado
+  },
+  closeButton: {
+    marginTop: 10,
+    alignSelf: "center",
+    padding: 10,
+    backgroundColor: "#007BFF",
+    borderRadius: 5,
+  },
+  closeButtonText: {
+    color: "white",
+    fontWeight: "bold",
   },
 });
