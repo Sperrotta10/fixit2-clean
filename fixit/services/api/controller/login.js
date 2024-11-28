@@ -11,7 +11,7 @@ const create_login = async (req,res) => {
 
     try{
 
-        const {email,password} = req.body;
+        const {email,password, login_type} = req.body;
 
         // establecer conexion con la base de datos
         const connetion = await establecer_conexion();
@@ -21,13 +21,22 @@ const create_login = async (req,res) => {
 
         if(user.length > 0){
 
+            // Si estamos haciendo login de tipo 'usuario', verificar si el rol es 'usuario'
+            if (login_type === 'usuario' && user[0].rol !== 'usuario') {
+                return res.status(400).json({ message: "No puedes iniciar sesión como usuario, tu rol es técnico." });
+            }
+            // Si estamos haciendo login de tipo 'tecnico', verificar si el rol es 'tecnico'
+            if (login_type === 'tecnico' && user[0].rol !== 'tecnico') {
+                return res.status(400).json({ message: "No puedes iniciar sesión como técnico, tu rol es usuario." });
+            }
+
             // comparamos las password para ver si coinciden
             const result = await bcryptjs.compare(password, user[0].password);
 
             if(result){
 
                 // generamos un token
-                const token = jwt.sign({ user_email: user[0].email }, secret, { expiresIn: '1h' });
+                const token = jwt.sign({user_id : user[0].id_usuario, user_email: user[0].email, rol : user[0].rol }, secret, { expiresIn: '1h' });
 
                 res.json({message : "Inicio de seccion exitoso!!", token})
             } else {
@@ -74,4 +83,32 @@ const validarToken = (req, res) => {
 };
 
 
-module.exports = {create_login, validarToken};
+const decodificarToken = (req, res) => {
+
+    const token = req.body.token;
+
+    // Verificar si el token está presente
+    if (!token) {
+        return res.status(400).json({ error: 'No se recibió ningún token' });
+    }
+
+
+    try {
+        // Decodificar el token sin verificar la firma
+        const decoded = jwt.decode(token);
+
+        // Verificamos si existe la propiedad 'rol y user_id' en el payload decodificado
+        if (decoded && decoded.rol && decoded.user_id) {
+            // Solo enviamos el rol
+            res.json({ rol: decoded.rol, user_id : decoded.user_id });
+        } else {
+            return res.status(400).json({ error: 'Rol no encontrado en el token' });
+        }
+        
+    } catch (error) {
+        res.status(400).json({ error: 'Error al decodificar el token' });
+    }
+
+}
+
+module.exports = {create_login, validarToken, decodificarToken};
