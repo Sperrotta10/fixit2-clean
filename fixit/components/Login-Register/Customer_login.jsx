@@ -40,6 +40,7 @@ export function LoginClient_1() {
         const datos_cliente = {
             email : email,
             password : password,
+            login_type : "usuario"
         }
 
         console.log(datos_cliente);
