@@ -41,7 +41,6 @@ const create_register = async (req,res) => {
 }
 
 
-
 module.exports = {
     create_register
 };

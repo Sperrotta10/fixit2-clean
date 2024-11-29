@@ -1,7 +1,8 @@
 const express = require('express');
 const {create_register} = require('../controller/register');
-const {create_login, validarToken} = require('../controller/login');
+const {create_login, validarToken, decodificarToken} = require('../controller/login');
 const {create_register_tech} = require('../controller/register_tech');
+const {obtener_tecnicos, obtener_usuarios, obtener_info_perfil} = require('../controller/funcionalidades');
 
 const rutas = () => {
 
@@ -15,6 +16,12 @@ const rutas = () => {
     // apis para logear y validar Usuarios y Tecnicos
     routes.post('/login', create_login);
     routes.post('/validate-token', validarToken);
+    routes.post('/decodificarToken', decodificarToken);
+
+    // funcionalidades de la app
+    routes.get('/obtener_tecnicos', obtener_tecnicos);
+    routes.get('/obtener_usuarios', obtener_usuarios);
+    routes.post('/obtener_info_perfil', obtener_info_perfil);
 
     return routes;
 }

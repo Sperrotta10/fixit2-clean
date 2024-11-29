@@ -1,10 +1,42 @@
 import { ScrollView, Image, Text, Pressable } from 'react-native';
+import React, { useState, useEffect } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View, StyleSheet } from 'react-native';
 import TextField from './TextField';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export function EditarPerfil() {
   const insets = useSafeAreaInsets();
+
+  const [nombre, setNombre] = useState('');
+  const [apellido, setApellido] = useState('');
+  const [telefono, setTelefono] = useState('');
+  const [email, setEmail] = useState('');
+
+  // Recupera los datos de AsyncStorage
+  const loadUserDataFromStorage = async () => {
+    try {
+      const data_perfil = await AsyncStorage.getItem('dataPerfil');
+      const perfil = JSON.parse(data_perfil);
+
+      const nombreStored = perfil[0].nombre;
+      const apellidoStored = perfil[0].apellido;
+      const telefonoStored = perfil[0].telefono;
+      const emailStored = perfil[0].email;
+
+      if (nombreStored) setNombre(nombreStored);
+      if (apellidoStored) setApellido(apellidoStored);
+      if (telefonoStored) setTelefono(telefonoStored);
+      if (emailStored) setEmail(emailStored);
+
+    } catch (error) {
+      console.error('Error al obtener datos de AsyncStorage', error);
+    }
+  };
+
+  useEffect(() => {
+    loadUserDataFromStorage(); // Llama a esta función al cargar el componente
+  }, []);
 
   return (
     <View
@@ -25,23 +57,23 @@ export function EditarPerfil() {
        
         <TextField 
             label="Nombre" 
-            placeholder="Manudeowo" 
+            placeholder={nombre} 
+        />
+
+        <TextField 
+            label="Apellido" 
+            placeholder={apellido} 
         />
 
         <TextField 
             label="Correo Electrónico" 
-            placeholder="manu@gmail.com" 
+            placeholder={email}
+            editable={false}
         />
 
         <TextField 
             label="Numero de Telefono" 
-            placeholder="0424-1234567" 
-        />
-        
-        <TextField 
-            label="Contraseña" 
-            placeholder="********"
-            secureTextEntry={true} 
+            placeholder={telefono}
         />
 
         <View style={{width:'80%',paddingTop:insets.top,alignItems:'flex-end'}}>

@@ -1,7 +1,9 @@
+import React, { useState, useEffect } from 'react';
 import { Text, ScrollView, Image, Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useRouter, useNavigationContainerRef } from 'expo-router';
+import { StackActions } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const Elemento = ({ content,imageUrl,onPress }) => {
@@ -14,7 +16,7 @@ const Elemento = ({ content,imageUrl,onPress }) => {
 
         <Image
              style={styles.Img}
-             source={typeof imageUrl === 'string' ? { uri: imageUrl } : imageUrl} // Acepta URLs y `require()`
+             source={typeof imageUrl === 'string' ? { uri: imageUrl } : imageUrl} // Acepta URLs y require()
 
         />
           <Text style={styles.title}>{content}</Text>
@@ -23,14 +25,15 @@ const Elemento = ({ content,imageUrl,onPress }) => {
   );
 };
 
-const PerfilCard = ({ Nombre,imageUrl }) => {
+const PerfilCard = ({ Nombre,Apellido,imageUrl }) => {
+    
     return (
         <View style={styles.column}>
           <Image
                style={styles.profileImage}
-               source={typeof imageUrl === 'string' ? { uri: imageUrl } : imageUrl} // Acepta URLs y `require()`
+               source={typeof imageUrl === 'string' ? { uri: imageUrl } : imageUrl} // Acepta URLs y require()
           />
-            <Text style={styles.UserName}>{Nombre}</Text>
+            <Text style={styles.UserName}>{Nombre} {Apellido}</Text>
         </View>
     );
 };
@@ -39,63 +42,89 @@ const PerfilCard = ({ Nombre,imageUrl }) => {
 
 export function Perfil() {
     const router = useRouter();
+    const rootNavigation = useNavigationContainerRef();
 
-  const insets = useSafeAreaInsets();
+    const insets = useSafeAreaInsets();
+
+    const [nombre, setNombre] = useState('');
+    const [apellido, setApellido] = useState('');
 
 
-  const cerrar_seccion = async () => {
-    try {
-      // Eliminar el token del almacenamiento local
-      await AsyncStorage.removeItem('userToken');
-  
-      // Redirigir al usuario al login
-      router.replace('/index'); // arreglar la navegacion (Manu xd)
-  
-    } catch (error) {
-      console.error("Error al cerrar sesión:", error);
+    const cerrar_seccion = async () => {
+      try {
+        // Eliminar el token del almacenamiento local
+        await AsyncStorage.removeItem('userToken');
+    
+        // Redirigir al usuario al login
+        rootNavigation.dispatch(StackActions.popToTop());
+        router.replace('/');
+    
+      } catch (error) {
+        console.error("Error al cerrar sesión:", error);
+      }
     }
-  }
 
-  return (
-    <View
-      style={{
-        paddingRight: insets.right,
-        paddingLeft: insets.left,
-        marginTop: 10,
-        backgroundColor: 'white',
-      }}
-    >
-      <ScrollView contentContainerStyle={{ flexGrow: 1 , gap:10,alignItems:"center" }}>
-        
-        <PerfilCard
-          Nombre="Manudeowo"
-          imageUrl={require('../../../assets/shinji.jpg')}
-        />
-        
-        <Elemento
-          content="Editar Perfil"
-          imageUrl={require('../../../assets/editing.png')}
-          onPress={() => router.push('/Mapa')}
+    // Recupera los datos de AsyncStorage
+    const loadUserDataFromStorage = async () => {
+      try {
+        const data_perfil = await AsyncStorage.getItem('dataPerfil');
+        const perfil = JSON.parse(data_perfil);
+        const nombreStored = perfil[0].nombre;
+        const apellidoStored = perfil[0].apellido;
 
-        />
+        if (nombreStored) setNombre(nombreStored);
+        if (apellidoStored) setApellido(apellidoStored);
 
-        <Elemento
-          content="Eliminar Cuenta"
-          imageUrl={require('../../../assets/trash.png')}
-          onPress={() => console.log('Eliminar Cuenta')}
+      } catch (error) {
+        console.error('Error al obtener datos de AsyncStorage', error);
+      }
+    };
 
-        />
+    useEffect(() => {
+      loadUserDataFromStorage(); // Llama a esta función al cargar el componente
+    }, []);
 
-        <Elemento
-          content="Cerrar Sesión"
-          imageUrl={require('../../../assets/logout.png')}
-          onPress={cerrar_seccion}
+    return (
+      <View
+        style={{
+          paddingRight: insets.right,
+          paddingLeft: insets.left,
+          marginTop: 10,
+          backgroundColor: 'white',
+        }}
+      >
+        <ScrollView contentContainerStyle={{ flexGrow: 1 , gap:10,alignItems:"center" }}>
+          
+          <PerfilCard
+            Nombre={nombre}
+            Apellido={apellido}
+            imageUrl={require('../../../assets/shinji.jpg')}
+          />
+          
+          <Elemento
+            content="Editar Perfil"
+            imageUrl={require('../../../assets/editing.png')}
+            onPress={() => router.push('/EditarPerfil')}
 
-        />
+          />
 
-      </ScrollView>
-    </View>
-  );
+          <Elemento
+            content="Eliminar Cuenta"
+            imageUrl={require('../../../assets/trash.png')}
+            onPress={() => console.log('Eliminar Cuenta')}
+
+          />
+
+          <Elemento
+            content="Cerrar Sesión"
+            imageUrl={require('../../../assets/logout.png')}
+            onPress={cerrar_seccion}
+
+          />
+
+        </ScrollView>
+      </View>
+    );
 }
 
 const styles = StyleSheet.create({

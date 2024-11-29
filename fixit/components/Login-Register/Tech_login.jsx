@@ -41,6 +41,7 @@ export function Tech_Login() {
         const datos_cliente = {
             email : email,
             password : password,
+            login_type : "tecnico"
         }
 
         console.log(datos_cliente);
