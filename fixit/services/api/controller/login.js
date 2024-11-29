@@ -98,9 +98,9 @@ const decodificarToken = (req, res) => {
         const decoded = jwt.decode(token);
 
         // Verificamos si existe la propiedad 'rol y user_id' en el payload decodificado
-        if (decoded && decoded.rol && decoded.user_id) {
+        if (decoded && decoded.rol && decoded.user_id && decoded.user_email) {
             // Solo enviamos el rol
-            res.json({ rol: decoded.rol, user_id : decoded.user_id });
+            res.json({ rol: decoded.rol, user_id : decoded.user_id, user_email : decoded.user_email });
         } else {
             return res.status(400).json({ error: 'Rol no encontrado en el token' });
         }

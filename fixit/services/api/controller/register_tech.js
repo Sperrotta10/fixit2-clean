@@ -78,26 +78,7 @@ const create_register_tech = async (req,res) => {
 
 }
 
-// Endpoint para obtener la lista de técnicos
-const obtener_tecnicos = async (req,res) => {
-
-    // conexion a la base de datos
-
-    try {
-        const connetion = await establecer_conexion();
-
-        const response = await connetion.query("SELECT u.id_usuario, u.nombre, u.apellido, t.especializaciones FROM Tecnicos t INNER JOIN Usuarios u ON t.id_usuario = u.id_usuario WHERE u.rol = 'tecnico'");
-        res.json(response);
-        
-    } catch (error) {
-        console.error("Error al obtener los tecnicos", error);
-        res.status(500).send('Error al obtener los técnicos');
-    }
-
-    
-};
-
 
 module.exports = {
-    create_register_tech, obtener_tecnicos
+    create_register_tech
 };

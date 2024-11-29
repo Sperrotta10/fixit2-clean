@@ -41,25 +41,6 @@ const create_register = async (req,res) => {
 }
 
 
-// Endpoint para obtener la lista de usuarios
-const obtener_usuarios = async (req, res) => {
-    try {
-      // Establecer la conexión con la base de datos
-      const connetion = await establecer_conexion();
-  
-      // Ejecutar la consulta
-      const response = await connetion.query("SELECT id_usuario, nombre, apellido FROM Usuarios WHERE rol = 'usuario'");
-  
-      // Enviar la respuesta con los usuarios
-      res.json(response);
-    } catch (error) {
-      console.error("Error al obtener los usuarios:", error);
-      res.status(500).send('Error al obtener los usuarios');
-    }
-};
-  
-
-
 module.exports = {
-    create_register, obtener_usuarios
+    create_register
 };
