@@ -1,9 +1,12 @@
 import { Text, ScrollView, TouchableOpacity } from 'react-native';
+import React, { useState, useEffect } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import Anuncio from './Anuncio';
 import { MejoresTecnicos } from './TecnicosdelMes';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import Globals from '../../../services/server/config_ip';
 
 const Elemento = ({ title, description, buttonText, ruta }) => {
   const router = useRouter();
@@ -29,6 +32,82 @@ const Elemento = ({ title, description, buttonText, ruta }) => {
 
 export function Home() {
   const insets = useSafeAreaInsets();
+
+  const [tokenData, setTokenData] = useState(null);
+
+  // obtenemos config para las fetch
+  const IP = Globals.getIp();
+  const PORT = Globals.getPort();
+
+  // Función para obtener el token y decodificarlo
+  async function getTokenData() {
+    try {
+        const token = await AsyncStorage.getItem('userToken');
+        //console.log('Token obtenido:', token);
+
+        if (!token) {
+            console.error('Token no encontrado');
+            return;
+        }
+
+        const response = await fetch(`http://${IP}:${PORT}/decodificarToken`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ token }),  // Enviamos el token como JSON en el body
+        });
+
+        if (response.ok) {
+            const data = await response.json();
+            console.log('Token decodificado:', data);
+
+            // Establecer el estado con el objeto decodificado
+            setTokenData(data);  // Puedes usar este setState para manejar el estado de todo el token
+
+        } else {
+            const errorData = await response.json();
+            setError(errorData.error || 'Error desconocido');
+        }
+
+    } catch (error) {
+        console.error('Error al obtener el token:', error);
+        setError('Error al obtener el token');
+    }
+  }
+  
+  useEffect(() => {
+    const loadUserData = async () => {
+      if (!tokenData) {
+        await getTokenData();
+        return;
+      }
+  
+      const email = tokenData?.user_email;
+      if (!email) return;
+  
+      try {
+        const response = await fetch(`http://${IP}:${PORT}/obtener_info_perfil`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+  
+        if (response.ok) {
+          const data = await response.json();
+          console.log(`Data: ${JSON.stringify(data, null, 2)}`)
+          await AsyncStorage.setItem('dataPerfil', JSON.stringify(data));
+
+        } else {
+          console.error('Error en la respuesta de la API:', response.statusText);
+        }
+      } catch (error) {
+        console.error('Error al obtener los datos del perfil:', error);
+      }
+    };
+  
+    loadUserData();
+  }, [tokenData]);
 
   return (
     <View

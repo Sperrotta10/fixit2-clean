@@ -7,30 +7,30 @@ export function MejoresTecnicos() {
     <View style={styles.container}>
       <Text style={styles.header}>Técnicos Destacados del Mes</Text>
         <TecnicoRecomendado
-          nombre="Santigol"
-          descripcion="Especialista en manejar a 100 por la variante"
-          imagen={require('../../../assets/user.png')}
+          nombre="Juan Perez"
+          descripcion="Especialista en Refrigeracion"
+          imagen={require('../../../assets/profile-images/programador.png')}
           onPerfilPress={() => console.log('Ver perfil de Santigol')}
           rating={4}
         />
         <TecnicoRecomendado
-          nombre="Rodrigol"
-          descripcion="Experto en hacer excel"
-          imagen={require("../../../assets/user.png")}
+          nombre="Luis Martinez"
+          descripcion="Experto en tecnologia"
+          imagen={require("../../../assets/profile-images/bombero.png")}
           onPerfilPress={() => console.log("Ver perfil de Rodrigol")}
           rating={4}
         />
         <TecnicoRecomendado
-          nombre="Yisugol"
-          descripcion="Especialista en mamar gallo"
-          imagen={require("../../../assets/user.png")}
+          nombre="Carlos Araujo"
+          descripcion="Especialista en lineas Blancas"
+          imagen={require("../../../assets/profile-images/indie.png")}
           onPerfilPress={() => console.log("Ver perfil de Yisugol")}
           rating={4}
         />
         <TecnicoRecomendado
-          nombre="Carlucho"
-          descripcion="Le sabe al type Soul"
-          imagen={require("../../../assets/user.png")}
+          nombre="Sebastian Gimenez"
+          descripcion="Especialista en Electrodomesticos"
+          imagen={require("../../../assets/profile-images/soldado.png")}
           onPerfilPress={() => console.log("Ver perfil de Carlucho")}
           rating={4}
         />

@@ -9,7 +9,6 @@ export function Chat() {
     const [contacts, setContacts] = useState([]);
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(true);
-    const [role, setRole] = useState(null);  // Aquí controlamos el rol
     const router = useRouter();
 
     // obtenemos config para las fetch
