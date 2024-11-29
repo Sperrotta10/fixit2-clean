@@ -109,9 +109,9 @@ export function Perfil() {
           />
 
           <Elemento
-            content="Eliminar Cuenta"
-            imageUrl={require('../../../assets/trash.png')}
-            onPress={() => console.log('Eliminar Cuenta')}
+            content="Contraseña y Seguridad"
+            imageUrl={require('../../../assets/editing.png')}
+            onPress={() => router.push('/PasswordSecurity')}
 
           />
 
@@ -119,6 +119,13 @@ export function Perfil() {
             content="Cerrar Sesión"
             imageUrl={require('../../../assets/logout.png')}
             onPress={cerrar_seccion}
+
+          />
+
+          <Elemento
+            content="Eliminar Cuenta"
+            imageUrl={require('../../../assets/trash.png')}
+            onPress={() => console.log('Eliminar Cuenta')}
 
           />
 
