@@ -8,7 +8,8 @@ const TextField = ({
     onChangeText, 
     keyboardType = 'default', 
     secureTextEntry = false, 
-    style 
+    style,
+    editable = true
 }) => {
     return (
         <View style={[styles.container, style]}>
@@ -21,6 +22,7 @@ const TextField = ({
                 keyboardType={keyboardType}
                 secureTextEntry={secureTextEntry}
                 placeholderTextColor="#bbb"
+                editable ={editable}
             />
         </View>
     );
