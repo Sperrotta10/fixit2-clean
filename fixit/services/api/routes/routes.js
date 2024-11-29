@@ -2,7 +2,7 @@ const express = require('express');
 const {create_register} = require('../controller/register');
 const {create_login, validarToken, decodificarToken} = require('../controller/login');
 const {create_register_tech} = require('../controller/register_tech');
-const {obtener_tecnicos, obtener_usuarios, obtener_info_perfil} = require('../controller/funcionalidades');
+const {obtener_tecnicos, obtener_usuarios, obtener_info_perfil, comparar_password, change_password} = require('../controller/funcionalidades');
 
 const rutas = () => {
 
@@ -22,6 +22,8 @@ const rutas = () => {
     routes.get('/obtener_tecnicos', obtener_tecnicos);
     routes.get('/obtener_usuarios', obtener_usuarios);
     routes.post('/obtener_info_perfil', obtener_info_perfil);
+    routes.post('/comparar_password', comparar_password);
+    routes.post('/change_password', change_password);
 
     return routes;
 }
