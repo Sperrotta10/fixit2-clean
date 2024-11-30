@@ -1,98 +1,62 @@
 import { Stack, Tabs, useRouter } from 'expo-router';
-import { Image, Pressable, StyleSheet } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useEffect, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import Globals from '../../services/server/config_ip';
 
 export default function TabsLayout() {
-    const insets = useSafeAreaInsets();
-    const router = useRouter(); // Obtener el objeto router
+    const [role, setRole] = useState(null);
+
+    useEffect(() => {
+        const fetchUserRole = async () => {
+            try {
+                const token = await AsyncStorage.getItem('userToken');
+                if (!token) {
+                    console.error('Token no encontrado');
+                    return;
+                }
+
+                const response = await fetch(`http://${Globals.getIp()}:${Globals.getPort()}/decodificarToken`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ token }),
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    setRole(data.rol);
+                } else {
+                    console.error('Error al obtener el rol');
+                }
+            } catch (error) {
+                console.error('Error al obtener el token:', error);
+            }
+        };
+
+        fetchUserRole();
+    }, []);
+
+    if (role === null) {
+        return <Text>Cargando...</Text>; // Componente de carga
+    }
+
+    // Condicional para redirigir a diferentes grupos de tabs
     return (
-        <>
-            <Stack.Screen
-                options={{
-                    headerTitle: "FixIt", // Título del encabezado
-                    headerRight: () => (
-                        <Pressable onPress={() => router.push("/Perfil")}>
-                            <Image
-                            source={require('../../assets/shinji.jpg')} // Ruta de tu imagen
-                            style={styles.headerImage}
-                            
-                            />
-                        </Pressable>
-                    ),
-                    headerTitleAlign: 'center', // Centra el título
-                    headerStyle: {
-                        backgroundColor: 'white', // Fondo del encabezado
-                        justifyContent: 'center', // Centra los elementos del encabezado
-                    },
-                }}
-            />
-
-            <Tabs
-                sceneContainerStyle={{ paddingBottom: insets.bottom, backgroundColor: 'white' }}
-                screenOptions={{
-                    headerShown: false, // Oculta el encabezado por defecto en las Tabs
-                    tabBarStyle: {
-                        paddingBottom: 10,
-                        marginBottom: insets.bottom,
-                        height: 60,
-                        backgroundColor: 'white',
-                    },
-                    tabBarLabelStyle: {
-                        fontSize: 16,
-                        fontFamily: 'MadimiOne',
-                        color: '#162855',
-                    },
-                }}
-            >
+        <Tabs>
+            {role === 'tecnicos' ? (
                 <Tabs.Screen
-                    name="Home"
-                    options={{
-                        tabBarLabel: 'Inicio',
-                        tabBarIcon: () => (
-                            <Image
-                                source={require('../../assets/casita.png')} // Ruta de tu imagen de inicio
-                                style={{ width: 24, height: 24 }}
-                            />
-                        ),
-                    }}
+                    name="tecnicosTabs"
+                    options={{ tabBarLabel: 'Tecnicos' }}
+                    redirect="/(tabs-tech)/Home"  // Redirigir a la ruta de tecnico
                 />
-
+            ) : (
                 <Tabs.Screen
-                    name="Services"
-                    options={{
-                        tabBarLabel: 'Servicios',
-                        tabBarIcon: () => (
-                            <Image
-                                source={require('../../assets/bombilla.png')} // Ruta de tu imagen de servicios
-                                style={{ width: 24, height: 24 }}
-                            />
-                        ),
-                    }}
+                    name="UserTabs"
+                    options={{ tabBarLabel: 'Usuarios' }}
+                    redirect="/(tabs-user)/Home"  // Redirigir a la ruta de usuario
                 />
-
-                <Tabs.Screen
-                    name="Chat"
-                    options={{
-                        tabBarLabel: 'Mensajes',
-                        tabBarIcon: () => (
-                            <Image
-                                source={require('../../assets/conversacion.png')} // Ruta de tu imagen de mensajes
-                                style={{ width: 24, height: 24 }}
-                            />
-                        ),
-                    }}
-                />
-            </Tabs>
-        </>
+            )}
+        </Tabs>
     );
 }
-
-const styles = StyleSheet.create({
-    headerImage: {
-        width: 40,
-        height: 40,
-        marginBottom: 5, // Añade espacio entre la imagen y el borde inferior
-        borderRadius: 20, // Haz la imagen circular si es un avatar
-        marginRight: 10, // Añade espacio entre la imagen y el borde derecho
-    },
-});
