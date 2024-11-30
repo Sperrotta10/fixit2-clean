@@ -142,6 +142,37 @@ const change_password = async (req,res) => {
 }
 
 
+const updateProfile = async (req, res) => {
+  
+    try {
+
+        const {email, modifications} = req.body;
+    
+  
+        if (!email || Object.keys(modifications).length === 0) {
+        return res.status(400).json({ message: "No hay datos para actualizar o falta el email." });
+        }
+    
+        // Generar la consulta dinámicamente
+        const fields = Object.keys(modifications).map((key) => `${key} = ?`).join(", ");
+        const values = Object.values(modifications);
+    
+        const query = `UPDATE Usuarios SET ${fields} WHERE email = ?`;
+
+        // establecer conexion con la base de datos
+        const connetion = await establecer_conexion();
+
+        await connetion.query(query, [...values, email]);
+        res.json({ message: "Perfil actualizado con éxito." });
+
+    } catch (error) {
+
+        console.error("Error al actualizar el perfil:", error);
+        res.status(500).json({ message: "Error al actualizar el perfil.", error });
+    }
+};
+
+
 module.exports = {
-    obtener_tecnicos, obtener_usuarios, obtener_info_perfil, comparar_password, change_password
+    obtener_tecnicos, obtener_usuarios, obtener_info_perfil, comparar_password, change_password, updateProfile
 };
