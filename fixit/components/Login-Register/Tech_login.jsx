@@ -25,7 +25,7 @@ export function Tech_Login() {
     // navegation al home
     const navigate = () => {
 	    rootNavigation.dispatch(StackActions.popToTop());
-	    router.replace('/(tabs)/Home');
+	    router.replace('/(tabs-tech)/Home');
     };
 
 

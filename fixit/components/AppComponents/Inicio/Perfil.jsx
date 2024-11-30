@@ -109,9 +109,9 @@ export function Perfil() {
           />
 
           <Elemento
-            content="Eliminar Cuenta"
-            imageUrl={require('../../../assets/trash.png')}
-            onPress={() => console.log('Eliminar Cuenta')}
+            content="Contraseña y Seguridad"
+            imageUrl={require('../../../assets/politica-de-privacidad.png')}
+            onPress={() => router.push('/PasswordSecurity')}
 
           />
 
@@ -122,13 +122,19 @@ export function Perfil() {
 
           />
 
+          <Elemento
+            content="Eliminar Cuenta"
+            imageUrl={require('../../../assets/trash.png')}
+            onPress={() => console.log('Eliminar Cuenta')}
+
+          />
+
         </ScrollView>
       </View>
     );
 }
 
 const styles = StyleSheet.create({
-  
   card: {
     backgroundColor: '#f9f9f9',
     borderRadius: 10,
@@ -138,7 +144,7 @@ const styles = StyleSheet.create({
     shadowColor: '#000',
     elevation: 5,
     width: "80%",
-    height: 50,
+    minHeight: 60, // Aseguramos un tamaño mínimo mayor
     justifyContent: "center",
   },
   column: {
@@ -156,29 +162,27 @@ const styles = StyleSheet.create({
   },
   row: {
     flexDirection: 'row',
-    gap: 20,
-},
-UserName: {
+    gap: 10, // Espaciado entre imagen y texto
+  },
+  UserName: {
     fontSize: 20,
     fontWeight: 'bold',
     color: '#1B48B2',
     backgroundColor: '#f9f9f9',
-    },
-  textContainer: {
-    flex: 1,
-    marginRight: 10,
   },
   title: {
     fontSize: 16,
     fontWeight: 'bold',
     color: '#1B48B2',
     marginBottom: 5,
+    textAlign: 'center', // Centrar texto
+    lineHeight: 20, // Espacio vertical para evitar cortes
   },
   profileImage: {
     width: 70,
     height: 70,
-    borderRadius: 30,
-    objectFit: 'cover',
+    borderRadius: 35,
+    resizeMode: 'cover',
   },
   Img: {
     width: 25,

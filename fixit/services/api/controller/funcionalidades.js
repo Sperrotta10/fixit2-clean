@@ -68,7 +68,111 @@ const obtener_info_perfil = async (req,res) => {
 }
 
 
+const comparar_password = async (req,res) => {
+
+    try {
+
+        const {email,password} = req.body;
+
+        // establecer conexion con la base de datos
+        const connetion = await establecer_conexion();
+
+        // buscamos por el email de usuario para asi obtener su password
+        const [user] = await connetion.query("SELECT * FROM Usuarios WHERE email = ?;", [email]);
+
+        if(user.length > 0){
+
+            // comparamos las password para ver si coinciden
+            const result = await bcryptjs.compare(password, user[0].password);
+
+            if(result){
+                res.json({message : "Comparacion realizada con exito!!"});
+            } else {
+                return res.status(400).json({message : "Error al realizar la comparacion"});
+            }
+        } else {
+            return res.status(404).json({ message: "Usuario no encontrado." });
+        }
+        
+    } catch (error) {
+        return res.status(500).json({message : "Ha ocurrido un error", error});
+    }
+}
+
+
+const change_password = async (req,res) => {
+
+    try {
+
+        const {email,password} = req.body;
+
+        // establecer conexion con la base de datos
+        const connetion = await establecer_conexion();
+
+        // Buscar al usuario por el email
+        const [user] = await connetion.query('SELECT * FROM Usuarios WHERE email = ?', [email]);
+
+        if(user.length > 0){
+
+            // Cifrar la nueva contraseña
+            const hashedPassword = await bcryptjs.hash(password, 10);
+
+            // Actualizar la contraseña en la base de datos
+
+            try {
+
+                await connetion.query('UPDATE Usuarios SET password = ? WHERE email = ?', [hashedPassword, email]);
+
+                // Devolver una respuesta exitosa
+                res.json({ message: 'Contraseña actualizada con éxito' });
+                
+            } catch (error) {
+                return res.status(404).json({ message: "Error al actualizar Contraseña." });
+            }
+            
+
+        } else {    
+            return res.status(404).json({ message: "Usuario no encontrado." });
+        }
+
+        
+    } catch (error) {
+        return res.status(500).json({message : "Ha ocurrido un error", error});
+    }
+}
+
+
+const updateProfile = async (req, res) => {
+  
+    try {
+
+        const {email, modifications} = req.body;
+    
+  
+        if (!email || Object.keys(modifications).length === 0) {
+        return res.status(400).json({ message: "No hay datos para actualizar o falta el email." });
+        }
+    
+        // Generar la consulta dinámicamente
+        const fields = Object.keys(modifications).map((key) => `${key} = ?`).join(", ");
+        const values = Object.values(modifications);
+    
+        const query = `UPDATE Usuarios SET ${fields} WHERE email = ?`;
+
+        // establecer conexion con la base de datos
+        const connetion = await establecer_conexion();
+
+        await connetion.query(query, [...values, email]);
+        res.json({ message: "Perfil actualizado con éxito." });
+
+    } catch (error) {
+
+        console.error("Error al actualizar el perfil:", error);
+        res.status(500).json({ message: "Error al actualizar el perfil.", error });
+    }
+};
+
 
 module.exports = {
-    obtener_tecnicos, obtener_usuarios, obtener_info_perfil
+    obtener_tecnicos, obtener_usuarios, obtener_info_perfil, comparar_password, change_password, updateProfile
 };

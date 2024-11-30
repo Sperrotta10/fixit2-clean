@@ -26,7 +26,7 @@ export function LoginClient_1() {
     // navegation al home
     const navigate = () => {
 	    rootNavigation.dispatch(StackActions.popToTop());
-	    router.replace('/(tabs)/Home');
+	    router.replace('/(tabs-user)/Home');
     };
 
     // funcion para navegar a la pagina de register del cliente

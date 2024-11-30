@@ -29,8 +29,34 @@ const verificarSesion = async (navigate) => {
 
       if (response.ok) {
         // Token válido
-        console.log('Token válido, sesión activa.');
-        navigate('/(tabs)/Home'); // Cambia '/home' por tu ruta principal
+
+        const response = await fetch(`http://${Globals.getIp()}:${Globals.getPort()}/decodificarToken`, {
+          method: 'POST',
+          headers: {
+              'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ token }),
+        });
+
+        if (response.ok) {
+            const data = await response.json();
+            const role = data.rol;
+
+            if(role === 'usuario'){
+
+              console.log('Token válido, sesión activa.');
+              navigate('/(tabs-user)/Home'); // Cambia '/home' por tu ruta principal
+
+            } else if(role === 'tecnico'){
+
+              console.log('Token válido, sesión activa.');
+              navigate('/(tabs-tech)/Home'); // Cambia '/home' por tu ruta principal
+            }
+
+        } else {
+            console.error('Error al obtener el rol');
+        }
+
       } else {
         // Token inválido
         console.log('Token inválido o expirado.');
