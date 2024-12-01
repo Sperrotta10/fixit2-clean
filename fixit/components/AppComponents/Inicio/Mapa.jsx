@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Alert, StyleSheet, Text, TouchableOpacity, View, Modal, ScrollView} from 'react-native';
+import { Image, Alert, StyleSheet, Text, TouchableOpacity, View, Modal, ScrollView} from 'react-native';
 import MapView, { Callout, Marker, PROVIDER_GOOGLE, Region, Polygon} from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from 'expo-router';
-import { markers } from '../../../assets/markers';  // Asegúrate de tener tus datos de marcador en este archivo
-import { MejoresTecnicos } from './TecnicosdelMes';
+//import { markers } from '../../../assets/markers';  // Asegúrate de tener tus datos de marcador en este archivo
+import { MejoresTecnicos } from './TecnicosZonas';
 
 const INITIAL_REGION = {
   latitude: 10.2,
@@ -12,6 +12,44 @@ const INITIAL_REGION = {
   latitudeDelta: 0.05,
   longitudeDelta: 0.05,
 };
+
+export const markers = [
+  { name: 'La Viña', latitude: 10.217334, longitude: -68.018102, icon: require('../../../assets/iconoMarcadores.png') }, 
+  { name: 'El Viñedo', latitude: 10.213069, longitude: -68.014626, icon: require('../../../assets/iconoMarcadores.png') },
+  { name: 'Prebo', latitude: 10.20440, longitude: -68.02108, icon: require('../../../assets/iconoMarcadores.png') },
+  { name: 'El bosque', latitude: 10.196063, longitude: -68.025883, icon: require('../../../assets/iconoMarcadores.png') },
+  { name: 'Guataparo', latitude: 10.189082, longitude: -68.050486, icon: require('../../../assets/iconoMarcadores.png') },
+  { name: 'Lomas del Este', latitude: 10.192715, longitude: -67.995726, icon: require('../../../assets/iconoMarcadores.png') },
+  { name: 'La Trigaleña', latitude: 10.204203, longitude: -67.996670, icon: require('../../../assets/iconoMarcadores.png') },
+  { name: 'Trigal Sur', latitude: 10.211806, longitude: -67.995640, icon: require('../../../assets/iconoMarcadores.png') },
+  { name: 'Trigal Centro', latitude: 10.215983, longitude: -67.997889, icon: require('../../../assets/iconoMarcadores.png') },
+  { name: 'Trigal Norte', latitude: 10.225655, longitude: -67.999134, icon: require('../../../assets/iconoMarcadores.png') },
+  // otros marcadores
+];  
+
+const tecnicosPorCiudad = [
+  {
+    nombre: "Juan Perez",
+    descripcion: "Especialista en Refrigeración",
+    imagen: require("../../../assets/profile-images/programador.png"),
+    onPerfilPress: () => console.log("Ver perfil de Juan Perez"),
+    rating: 4,
+  },
+  {
+    nombre: "Luis Martinez",
+    descripcion: "Experto en tecnología",
+    imagen: require("../../../assets/profile-images/bombero.png"),
+    onPerfilPress: () => console.log("Ver perfil de Luis Martinez"),
+    rating: 5,
+  },
+  {
+    nombre: "Jesus Araujo",
+    descripcion: "Especialista en Líneas Blancas",
+    imagen: require("../../../assets/profile-images/indie.png"),
+    onPerfilPress: () => console.log("Ver perfil de Carlos Araujo"),
+    rating: 3,
+  },
+];
 
 export function Mapa() {
   const insets = useSafeAreaInsets();
@@ -28,7 +66,6 @@ export function Mapa() {
 
   const closeModal = () => {
     setModalVisible(false); // Ocultar el modal
-    setSelectedMarker(null); // Limpiar el marcador seleccionado
   };
   const navigation = useNavigation();
 
@@ -66,14 +103,21 @@ export function Mapa() {
       >
         {/* Agregar marcadores */}
         {markers.map((marker, index) => (
+          
           <Marker
             key={index}
             coordinate={{
               latitude: marker.latitude,
               longitude: marker.longitude,
             }}
-            onPress={() => onMarkerSelected(marker)}
-          />
+            onPress={() => onMarkerSelected(marker.name)}
+          >
+            {/* Contenedor de la imagen personalizada */}
+            <Image
+              source={marker.icon}
+              style={styles.icon} // Estilo para ajustar tamaño
+            />
+          </Marker>
         ))}
       </MapView>
       {/* Modal para mostrar la información */}
@@ -85,14 +129,12 @@ export function Mapa() {
       >
         <View style={styles.modalOverlay}>
           <View style={styles.modalContainer}>
-            {/* ScrollView para permitir desplazamiento */}
             <ScrollView contentContainerStyle={styles.scrollContent}>
-              <MejoresTecnicos />
-              <Text style={styles.modalTitle}>
-                {selectedMarker?.name || "Sin nombre"}
-              </Text>
+              <MejoresTecnicos
+                titulo={`Técnicos por ${selectedMarker}`} // Título dinámico
+                tecnicos={tecnicosPorCiudad} // Lista de técnicos (puedes hacerla dinámica por marcador)
+              />
             </ScrollView>
-            {/* Botón de cierre fuera del ScrollView */}
             <TouchableOpacity style={styles.closeButton} onPress={closeModal}>
               <Text style={styles.closeButtonText}>Cerrar</Text>
             </TouchableOpacity>
@@ -104,6 +146,11 @@ export function Mapa() {
 }
 
 const styles = StyleSheet.create({
+  icon: {
+    width: 40, // Ajusta el tamaño del ícono aquí
+    height: 40, // Ajusta el tamaño del ícono aquí
+    resizeMode: 'contain', // Asegura que la imagen no se deforme
+  },
   container: {
     flex: 1,
   },

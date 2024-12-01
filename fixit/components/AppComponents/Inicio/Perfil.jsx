@@ -104,7 +104,7 @@ export function Perfil() {
           <Elemento
             content="Editar Perfil"
             imageUrl={require('../../../assets/editing.png')}
-            onPress={() => router.push('/EditarPerfil')}
+            onPress={() => router.push('/Mapa')}
 
           />
 
