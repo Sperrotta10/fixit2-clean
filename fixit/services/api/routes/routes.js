@@ -2,7 +2,7 @@ const express = require('express');
 const {create_register} = require('../controller/register');
 const {create_login, validarToken, decodificarToken} = require('../controller/login');
 const {create_register_tech} = require('../controller/register_tech');
-const {obtener_tecnicos, obtener_usuarios, obtener_info_perfil, comparar_password, change_password, updateProfile} = require('../controller/funcionalidades');
+const {obtener_tecnicos, obtener_usuarios, obtener_info_perfil, comparar_password, change_password, updateProfile,create_service_request} = require('../controller/funcionalidades');
 
 const rutas = () => {
 
@@ -25,6 +25,10 @@ const rutas = () => {
     routes.post('/comparar_password', comparar_password);
     routes.post('/change_password', change_password);
     routes.post('/updateProfile', updateProfile);
+
+    // funcionalidades para realizar solicitud de servicio
+    routes.post('/solicitudes', create_service_request);
+    
 
     return routes;
 }

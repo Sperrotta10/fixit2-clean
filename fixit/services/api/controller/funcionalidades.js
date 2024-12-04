@@ -172,7 +172,77 @@ const updateProfile = async (req, res) => {
     }
 };
 
+const create_service_request = async (req, res) => {
+    try {
+        const {
+            id_usuario,
+            id_tecnico,
+            tipo_servicio,
+            tipo_aparato,
+            descripcion_problema,
+            fecha_solicitud,
+            hora_servicio,
+            calificaciones, // Campo de calificaciones
+        } = req.body;
+
+        // Validar datos requeridos
+        if (!id_usuario || !tipo_servicio || !tipo_aparato || !descripcion_problema || !fecha_solicitud || !hora_servicio || !calificaciones) {
+            return res.status(400).json({ message: "Todos los campos obligatorios deben ser completados" });
+        }
+
+        // Establecer conexión con la base de datos
+        const connetion = await establecer_conexion();
+
+        try {
+            // Insertar la solicitud en la tabla, ahora incluyendo el campo 'calificaciones'
+            const result = await connetion.query(
+                `INSERT INTO SolicitudesServicio (
+                    id_usuario, 
+                    id_tecnico, 
+                    tipo_servicio, 
+                    tipo_aparato, 
+                    descripcion_problema, 
+                    fecha_solicitud, 
+                    estado_servicio, 
+                    hora_servicio, 
+                    estatus_servicio,
+                    calificaciones
+                ) VALUES (?, ?, ?, ?, ?, ?, 'pendiente', ?, 'abierto', ?)`,
+                [
+                    id_usuario,
+                    id_tecnico || null, // id_tecnico puede ser null si no está asignado aún
+                    tipo_servicio,
+                    tipo_aparato,
+                    descripcion_problema,
+                    fecha_solicitud,
+                    hora_servicio,
+                    calificaciones, // Aquí se pasa calificaciones
+                ]
+            );
+
+            // Obtener el ID de la solicitud recién creada
+            const id_request = result[0].insertId;
+
+            // Respuesta exitosa
+            return res.status(201).json({
+                message: "Solicitud de servicio registrada correctamente",
+                id_request,
+            });
+        } catch (error) {
+            console.error("Error al registrar la solicitud de servicio", error);
+            return res.status(500).json({ error: "Error al registrar la solicitud de servicio" });
+        }
+    } catch (err) {
+        // Manejo de errores generales
+        console.error(err);
+        return res.status(500).json({ error: "Error al procesar la solicitud" });
+    }
+};
+
+
+  
+
 
 module.exports = {
-    obtener_tecnicos, obtener_usuarios, obtener_info_perfil, comparar_password, change_password, updateProfile
+    obtener_tecnicos, obtener_usuarios, obtener_info_perfil, comparar_password, change_password, updateProfile,create_service_request
 };
