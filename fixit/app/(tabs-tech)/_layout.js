@@ -59,7 +59,7 @@ export default function TecnicosTabsLayout() {
                 <Tabs.Screen
                     name="Requests"
                     options={{
-                        tabBarLabel: 'solicitud',
+                        tabBarLabel: 'Solicitudes',
                         tabBarIcon: () => (
                             <Image
                                 source={require('../../assets/bandeja_entrada.png')}

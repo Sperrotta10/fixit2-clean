@@ -1,8 +1,8 @@
-import { Requests } from '../../components/AppComponents/Requests.jsx';
+import { Bandeja } from '../../components/AppComponents/Requests.jsx';
 
 
 export  default function RequestsPage() {
   return (
-      <Requests />
+      <Bandeja />
   );
 }

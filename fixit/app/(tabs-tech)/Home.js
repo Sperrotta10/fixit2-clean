@@ -1,4 +1,4 @@
-import { Home } from '../../components/AppComponents/Inicio/Home.jsx';
+import { Home } from '../../components/AppComponents/Inicio/HomeTecnico.jsx';
 
 
 export  default function HomePage() {

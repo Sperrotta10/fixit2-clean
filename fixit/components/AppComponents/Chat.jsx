@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, Button, StyleSheet, FlatList } from 'react-native';
+import { View, Text, Button, StyleSheet, FlatList, Image } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
 import Globals from '../../services/server/config_ip';
+import { TouchableOpacity } from 'react-native';
 
 export function Chat() {
     const [tokenData, setTokenData] = useState(null);  // Para almacenar el token decodificado
@@ -160,11 +161,17 @@ export function Chat() {
                             {isUsuario && (
                                 <Text style={styles.specialty}>{item.especializaciones}</Text> // Si es un técnico, mostramos especialización
                             )}
-                            <Button
-                                title="Seleccionar"
-                                onPress={() => handleSelectContact(contactId)} 
-                                color="#6200EE"
-                            />
+                            
+                            <TouchableOpacity 
+                                style={styles.chatButton} 
+                                onPress={() =>handleSelectContact(contactId)}>
+                                <Image
+                                    source={require('../../assets/conversacion.png')}
+                                    style={styles.icon}
+                                />
+                                <Text style={styles.chatText}>Chat</Text>
+                            </TouchableOpacity>
+
                         </View>
                     );
                 }}
@@ -173,36 +180,85 @@ export function Chat() {
         </View>
     );
 }
-
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 20,
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 20,
-    textAlign: 'center',
-    marginBottom: 20,
-    fontWeight: 'bold',
-  },
-  item: {
-    marginBottom: 20,
-    padding: 15,
-    borderRadius: 8,
-    backgroundColor: '#f4f4f4',
-    shadowColor: '#000',
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-    shadowOffset: { width: 0, height: 3 },
-  },
-  name: {
-    fontSize: 18,
-    fontWeight: 'bold',
-  },
-  specialty: {
-    fontSize: 14,
-    color: 'gray',
-    marginVertical: 5,
-  },
-});
+    // Contenedor principal
+    container: {
+      flex: 1,
+      padding: 20,
+      justifyContent: 'center',
+      gap: 30,
+      backgroundColor: '#fff', // Fondo general suave
+    },
+    // Título de la pantalla o sección
+    title: {
+      color: '#162855',
+      fontSize: 22,
+      textAlign: 'center',
+      fontFamily: 'MadimiOne',
+      fontWeight: '600',
+    },
+    // Estilo para cada tarjeta
+    item: {
+      marginBottom: 20,
+      padding: 10,
+      borderRadius: 12, // Bordes más redondeados
+      backgroundColor: '#ffffff', // Fondo blanco limpio
+      borderWidth: 1, // Agrega un borde sutil
+      borderColor: '#e0e0e0', // Color del borde
+      shadowColor: '#000',
+      shadowOpacity: 0.1,
+      shadowRadius: 6,
+      shadowOffset: { width: 0, height: 4 },
+      elevation: 3, // Sombra más ligera
+      display: 'flex',
+      flexDirection: 'row',
+      justifyContent: 'space-around',
+      alignContent: 'center',
+    },
+    // Nombre principal en la tarjeta
+    name: {
+      fontSize: 18,
+      fontWeight: 'bold',
+      color: '#1B48B2', // Azul principal
+      marginBottom: 8, // Separación del siguiente elemento
+      alignSelf: 'center',
+    },
+    // Especialidad o subtítulo
+    specialty: {
+      fontSize: 14,
+      color: '#6b6b6b', // Gris para subtítulos
+      marginVertical: 5,
+      lineHeight: 20, // Mejora la legibilidad
+    },
+        // Estilo del botón de chat
+    chatButton: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingVertical: 8,
+        paddingHorizontal: 20,
+        borderRadius: 10,
+        borderWidth: 1,
+        borderColor: '#1B48B2',
+        backgroundColor: '#fff',
+        shadowColor: '#000',
+        shadowOpacity: 0.1,
+        shadowRadius: 6,
+        shadowOffset: { width: 0, height: 4 },
+        elevation: 3, // Sombra en Android
+    },
+    // Estilo del texto del botón de chat
+    chatText: {
+        fontSize: 14,
+        color: '#1B48B2',
+        fontWeight: 'bold',
+        marginLeft: 8,
+    },
+    // Estilo del ícono de la imagen
+    icon: {
+        width: 20,
+        height: 20,
+    },
+
+
+  });
+  

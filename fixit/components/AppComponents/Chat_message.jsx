@@ -11,6 +11,7 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { collection, addDoc, query, orderBy, onSnapshot, where } from 'firebase/firestore';
 import { database } from '../../services/server/fireBase';
+import { Stack } from 'expo-router';
 
 export function Chat_message() {
     const [messages, setMessages] = useState([]);
@@ -119,10 +120,18 @@ export function Chat_message() {
     };
 
     return (
+
+
       <View style={styles.container}>
-        <View style={styles.header}>
-          <Text style={styles.headerText}>FixIt Chat</Text>
-        </View>
+        <Stack.Screen
+                options={{
+                headerTitle: "FixIt Chat",
+                
+                }}
+            />
+
+
+        
         <FlatList
           data={messages}
           keyExtractor={(item) => item.id || item.timestamp.toString()}

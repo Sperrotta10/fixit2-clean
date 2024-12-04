@@ -67,12 +67,10 @@ export function Home() {
 
         } else {
             const errorData = await response.json();
-            setError(errorData.error || 'Error desconocido');
         }
 
     } catch (error) {
         console.error('Error al obtener el token:', error);
-        setError('Error al obtener el token');
     }
   }
   
@@ -186,18 +184,35 @@ const styles = StyleSheet.create({
     color: '#555',
     marginBottom: 10,
   },
-  button: {
-    backgroundColor: '#1957DC',
-    paddingVertical: 10,
-    paddingHorizontal: 15,
-    borderRadius: 5,
-    alignItems: 'center',
-  },
-  buttonText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
-  },
+    // Estilo del botón de chat
+    chatButton: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingVertical: 8,
+        paddingHorizontal: 20,
+        borderRadius: 10,
+        borderWidth: 1,
+        borderColor: '#1B48B2',
+        backgroundColor: '#fff',
+        shadowColor: '#000',
+        shadowOpacity: 0.1,
+        shadowRadius: 6,
+        shadowOffset: { width: 0, height: 4 },
+        elevation: 3, // Sombra en Android
+    },
+    // Estilo del texto del botón de chat
+    chatText: {
+        fontSize: 14,
+        color: '#1B48B2',
+        fontWeight: 'bold',
+        marginLeft: 8,
+    },
+    // Estilo del ícono de la imagen
+    icon: {
+        width: 20,
+        height: 20,
+    },
+
   sectionTitle: {
     fontSize: 20,
     fontWeight: 'bold',
