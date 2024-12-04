@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Image, Alert, StyleSheet, Text, TouchableOpacity, View, Modal, ScrollView} from 'react-native';
-import MapView, { Callout, Marker, PROVIDER_GOOGLE, Region, Polygon} from 'react-native-maps';
-import { useSafeAreaInsets, useRoute } from 'react-native-safe-area-context';
-import { useNavigation } from 'expo-router';
-//import { markers } from '../../../assets/markers';  // Asegúrate de tener tus datos de marcador en este archivo
+import { Image, Alert, StyleSheet, Text, TouchableOpacity, View, Modal, ScrollView } from 'react-native';
+import MapView, { Callout, Marker, PROVIDER_GOOGLE, Region, Polygon } from 'react-native-maps';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useNavigation, useRoute } from '@react-navigation/native'; // Asegúrate de importar desde aquí
+
 
 const INITIAL_REGION = {
   latitude: 10.2,
@@ -148,7 +148,7 @@ export function MapaRegistro() {
             <TouchableOpacity
               style={styles.addButton}
               onPress={() => {
-                seleccionarZona(marker.name);
+                seleccionarZona(selectedMarker); // Usa selectedMarker aquí
                 closeModal();
               }}
             >
