@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { Text, View, StyleSheet, Pressable, Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CuadroConTextoImagen } from './Card'; // Asegúrate de que la ruta sea correcta
+import { useNavigation } from '@react-navigation/native';
 
 export function Servicios() {
   const insets = useSafeAreaInsets();
+  const navigation = useNavigation(); 
   
   const [mostrarTarjetas, setMostrarTarjetas] = useState(true);
   const [opcionesSeleccionadas, setOpcionesSeleccionadas] = useState([]);
@@ -41,17 +43,23 @@ export function Servicios() {
 
   const manejarPresion = (id, value) => {
     setOpcionesSeleccionadas(nuevasOpcionesPorServicio[id]);
-    agregarValorALista(value); // Agregar el valor a la lista usando la función
+    agregarValorALista(value);
     setMostrarTarjetas(false);
   };
-
+  
+  const manejarSeleccionSubOpcion = (value) => {
+    // Agregar la subopción a la lista de elegidas y navegar al mapa
+    agregarValorALista(value);
+    navigation.navigate('Mapa', { categoria: value });
+  };
+  
   const manejarRegresar = () => {
     setOpcionesElegidas([]); // Vaciar la lista de opciones elegidas
     console.log(opcionesElegidas); // Verificar que la lista está vacía
     setMostrarTarjetas(true);
     setOpcionesSeleccionadas([]); // Resetea las opciones seleccionadas
   };
-
+  
   return (
     <View style={{ paddingRight: insets.right, backgroundColor: 'white', paddingLeft: insets.left, alignItems: 'center', flexDirection: 'column' }}>
       <View style={{ alignItems: 'center', gap: 10 }}>
@@ -75,7 +83,7 @@ export function Servicios() {
                 key={opcion.id}
                 text={opcion.text}
                 imageUrl={opcion.imageUrl}
-                onPress={() => agregarValorALista(opcion.value)} // Agregar el valor a la lista usando la función
+                onPress={() => manejarSeleccionSubOpcion(opcion.value)} // Navegar directamente al mapa
               />
             ))}
             <Pressable onPress={manejarRegresar} style={styles.regresar}>
@@ -90,7 +98,7 @@ export function Servicios() {
       </View>
     </View>
   );
-}
+}  
 
 const styles = StyleSheet.create({
   text_Principal: {
