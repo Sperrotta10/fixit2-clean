@@ -157,7 +157,7 @@ export function Chat() {
                     const isUsuario = item.hasOwnProperty('especializaciones'); // Si tiene "especializaciones", es un técnico
                     return (
                         <View style={styles.item}>
-                            <View style={{flexDirection:'column',maxWidth:200}}>
+                            <View style={{flexDirection:'column',maxWidth:200,justifyContent:'flex-start'}}>
                                 <Text style={styles.name}>{item.nombre} {item.apellido}</Text>
                                 {isUsuario && (
                                     <Text style={styles.specialty}>{item.especializaciones}</Text> // Si es un técnico, mostramos especialización
@@ -235,6 +235,8 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         paddingVertical: 8,
+        maxHeight: 40,
+        alignSelf: 'center',
         paddingHorizontal: 20,
         borderRadius: 10,
         borderWidth: 1,
