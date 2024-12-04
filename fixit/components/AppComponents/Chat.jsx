@@ -157,11 +157,12 @@ export function Chat() {
                     const isUsuario = item.hasOwnProperty('especializaciones'); // Si tiene "especializaciones", es un técnico
                     return (
                         <View style={styles.item}>
-                            <Text style={styles.name}>{item.nombre} {item.apellido}</Text>
-                            {isUsuario && (
-                                <Text style={styles.specialty}>{item.especializaciones}</Text> // Si es un técnico, mostramos especialización
-                            )}
-                            
+                            <View style={{flexDirection:'column'}}>
+                                <Text style={styles.name}>{item.nombre} {item.apellido}</Text>
+                                {isUsuario && (
+                                    <Text style={styles.specialty}>{item.especializaciones}</Text> // Si es un técnico, mostramos especialización
+                                )}
+                            </View>
                             <TouchableOpacity 
                                 style={styles.chatButton} 
                                 onPress={() =>handleSelectContact(contactId)}>
@@ -171,7 +172,6 @@ export function Chat() {
                                 />
                                 <Text style={styles.chatText}>Chat</Text>
                             </TouchableOpacity>
-
                         </View>
                     );
                 }}
