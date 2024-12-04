@@ -1,16 +1,20 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, Alert, Pressable } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useRouter } from 'expo-router';
 import { Radio_Button } from './RadioButton';
 import ModalTerminos from './ModalTerminos'; // Importamos el modal
 import Globals from '../../services/server/config_ip';
+import { useNavigation } from '@react-navigation/native';
+import MapaRegistro from './MapaRegistro'; // Verifica esta ruta
+
 
 export function Tech_register() {
+    const navigation = useNavigation(); // Inicializa la navegación
+
 
     const [showStartDatePicker, setShowStartDatePicker] = useState(false);
     const [showEndDatePicker, setShowEndDatePicker] = useState(false);
-      
     const [formData, setFormData] = useState({
         nombre: '',
         apellido: '',
@@ -25,6 +29,7 @@ export function Tech_register() {
         empresa: '',
         cargo: '',
         descripcion: '',
+        zona: '',
         fecha_inicio: null,
         fecha_fin: null
     });
@@ -176,6 +181,11 @@ export function Tech_register() {
             fecha_fin: currentDate ? formatDateToYMD(currentDate) : null // Guardamos la fecha formateada
         });
     };
+
+    // Maneja la selección de zona
+    const handleZonaSeleccionada = (zonaSeleccionada) => {
+        setFormData((prev) => ({ ...prev, zona: zonaSeleccionada }));
+    };
     
     
 
@@ -192,6 +202,25 @@ export function Tech_register() {
                     <TextInput style={styles.input} placeholder="Contraseña" secureTextEntry={true} value={formData.password} onChangeText={(text) => setFormData({ ...formData, password: text })} />
                     <TextInput style={styles.input} placeholder="Teléfono" keyboardType="phone-pad" value={formData.telefono} onChangeText={(text) => setFormData({ ...formData, telefono: text })} />
                     <TextInput style={styles.input} placeholder="Dirección" value={formData.direccion} onChangeText={(text) => setFormData({ ...formData, direccion: text })} />
+                    <View style={styles.inputRow}>
+                    {/* Campo de texto "Zona" no editable */}
+                    <TextInput
+                        style={[styles.input, styles.zonaInput]}
+                        placeholder="Zona"
+                        value={formData.zona} // Asegúrate de tener `zona` en el estado `formData`
+                        editable={false}
+                    />
+                    
+                    {/* Botón para abrir el mapa */}
+                    <TouchableOpacity
+                        style={styles.mapButton}
+                        onPress={() => navigation.navigate('MapaRegistro', {
+                            handleZonaSeleccionada: handleZonaSeleccionada, // Pasa la función
+                        })}
+                    >
+                        <Text style={styles.mapButtonText}>Mapa</Text>
+                    </TouchableOpacity>
+                    </View>
 
                     <View style={styles.linkContainer}>
                         <Text style={styles.text_Secundario}>¿Ya tienes cuenta? 
@@ -438,5 +467,25 @@ const styles = StyleSheet.create({
         justifyContent: 'center', 
         marginTop: 15 
     },
+    inputRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginBottom: 15, // Espaciado entre filas
+        },
+    zonaInput: {
+        flex: 1, // Ocupa el espacio disponible
+        marginRight: 10, // Espaciado entre el campo y el botón
+        },
+    mapButton: {
+        backgroundColor: '#007BFF',
+        paddingVertical: 10,
+        paddingHorizontal: 15,
+        borderRadius: 5,
+        },
+    mapButtonText: {
+        color: 'white',
+        fontSize: 16,
+        fontWeight: 'bold',
+        },
 });
 
