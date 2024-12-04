@@ -207,7 +207,7 @@ export function Tech_register() {
                     <TextInput
                         style={[styles.input, styles.zonaInput]}
                         placeholder="Zona"
-                        value={formData.zona} // Asegúrate de tener `zona` en el estado `formData`
+                        value={formData.zona} 
                         editable={false}
                     />
                     
