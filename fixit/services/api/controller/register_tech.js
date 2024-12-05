@@ -3,6 +3,8 @@ const {establecer_conexion} = require('../../server/conexion')
 
 const create_register_tech = async (req,res) => {
 
+
+
     try{
         const {nombre,
             apellido,
@@ -10,6 +12,7 @@ const create_register_tech = async (req,res) => {
             password,
             telefono,
             direccion,
+            zona,
             especializaciones,
             certificaciones,
             years_exp,
@@ -19,6 +22,8 @@ const create_register_tech = async (req,res) => {
             descripcion,
             fecha_inicio,
             fecha_fin} = req.body;
+
+        console.log("Datos recibidos:", req.body);  // Asegúrate de que 'zona' esté en el body
 
         // conexion a la base de datos
         const connetion = await establecer_conexion();
@@ -33,6 +38,7 @@ const create_register_tech = async (req,res) => {
 
 
         try {
+            console.log("Datos recibidos:", req.body);  // Asegúrate de que 'zona' esté en el body
             // Guardamos los datos en la tabla de usuarios
             const resultUsuario = await connetion.query('INSERT INTO Usuarios (nombre, apellido, email, password, telefono, direccion, rol) VALUES (?, ?, ?, ?, ?, ?, ?)', 
                 [nombre, apellido, email, hash, telefono, direccion, "tecnico"]);
@@ -43,8 +49,10 @@ const create_register_tech = async (req,res) => {
             console.log("id_usuario:", id_usuario); // Verifica que id_usuario se genera correctamente.
         
             // Guardamos los datos en la tabla de tecnicos
-            const resultTecnicos = await connetion.query('INSERT INTO Tecnicos (id_usuario, especializaciones, certificaciones, years_exp) VALUES (?,?,?,?)', 
-                [id_usuario, especializaciones, certificaciones, years_exp]);
+            const resultTecnicos = await connetion.query('INSERT INTO Tecnicos (id_usuario, especializaciones, certificaciones, years_exp, zona) VALUES (?,?,?,?,?)', 
+                [id_usuario, especializaciones, certificaciones, years_exp, zona]);
+
+            console.log("Valor de zona:", zona);
         
             const id_tecnico = resultTecnicos[0].insertId;  // Cambia esto para acceder a insertId
             console.log("id_tecnico:", id_tecnico); // Verifica que id_tecnico se genera correctamente.

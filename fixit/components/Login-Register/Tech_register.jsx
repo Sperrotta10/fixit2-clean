@@ -65,7 +65,7 @@ export function Tech_register() {
 
     // funcion para validar si los datos son vacios
     function validate_step1() {
-        if (!formData.nombre || !formData.apellido || !formData.email || !formData.password || !formData.telefono || !formData.direccion) {
+        if (!formData.nombre || !formData.apellido || !formData.email || !formData.password || !formData.telefono || !formData.direccion || !formData.zona) {
             return false;
         }
         return true;
@@ -98,7 +98,7 @@ export function Tech_register() {
             Alert.alert("todos los campos deben ser completados."); 
             return;
         } 
-
+        console.log(formData.zona);
         console.log("Hola2");
 
         try{
@@ -106,14 +106,15 @@ export function Tech_register() {
             console.log("Hola3");
 
             const body = JSON.stringify(formData); 
-            console.log('Cuerpo del request:', body);
+            console.log('Cuerpo del request:', body); // Aquí puedes verificar el contenido de formData    
 
             const response = await fetch(`http://${IP}:${PORT}/register_tech`, {
                 method : 'POST',
                 headers : {
                     'Content-Type': 'application/json',
                 },
-                body : JSON.stringify(formData),
+                body : body,
+                
             });
     
             console.log("Hola4");
@@ -184,10 +185,13 @@ export function Tech_register() {
 
     // Maneja la selección de zona
     const handleZonaSeleccionada = (zonaSeleccionada) => {
-        setFormData((prev) => ({ ...prev, zona: zonaSeleccionada }));
+        console.log("Zona seleccionada:", zonaSeleccionada); // Asegúrate de que esta línea muestra el valor esperado
+        setFormData((prevFormData) => ({ 
+            ...prevFormData, 
+            zona: zonaSeleccionada 
+        }));
     };
-    
-    
+
 
     return (
         <ScrollView contentContainerStyle={styles.container}>
@@ -207,16 +211,17 @@ export function Tech_register() {
                     <TextInput
                         style={[styles.input, styles.zonaInput]}
                         placeholder="Zona"
-                        value={formData.zona} 
-                        editable={false}
+                        value={formData.zona || ''} // Asegúrate de que "zona" está en el estado
+                        editable={false} // No editable
                     />
                     
                     {/* Botón para abrir el mapa */}
                     <TouchableOpacity
                         style={styles.mapButton}
                         onPress={() => navigation.navigate('MapaRegistro', {
-                            handleZonaSeleccionada: handleZonaSeleccionada, // Pasa la función
+                            handleZonaSeleccionada: handleZonaSeleccionada, 
                         })}
+
                     >
                         <Text style={styles.mapButtonText}>Mapa</Text>
                     </TouchableOpacity>
@@ -228,7 +233,10 @@ export function Tech_register() {
                         </Text>
                     </View>
 
-                    <TouchableOpacity style={styles.button} onPress={() => setStep(2)}>
+                    <TouchableOpacity style={styles.button} onPress={() => {
+                        console.log("Datos enviados al servidor:", formData);
+                        setStep(2);
+                    }}>
                         <Text style={styles.buttonText}>Siguiente</Text>
                     </TouchableOpacity>
                 </View>
@@ -261,7 +269,10 @@ export function Tech_register() {
                             <Text style={styles.buttonText}>Volver al Paso 1</Text>
                         </TouchableOpacity>
 
-                        <TouchableOpacity style={styles.button} onPress={() => setStep(3)}>
+                        <TouchableOpacity style={styles.button} onPress={() => {
+                            console.log("Datos enviados al servidor:", formData);
+                            setStep(3);
+                        }}>
                             <Text style={styles.buttonText}>Siguiente</Text>
                         </TouchableOpacity>
 

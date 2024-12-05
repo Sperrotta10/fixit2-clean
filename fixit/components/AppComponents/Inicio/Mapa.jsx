@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from 'expo-router';
 //import { markers } from '../../../assets/markers';  // Asegúrate de tener tus datos de marcador en este archivo
 import { MejoresTecnicos } from './TecnicosZonas';
+import axios from 'axios';
 
 const INITIAL_REGION = {
   latitude: 10.2,
@@ -27,43 +28,34 @@ export const markers = [
   // otros marcadores
 ];  
 
-const tecnicosPorCiudad = [
-  {
-    nombre: "Juan Perez",
-    descripcion: "Especialista en Refrigeración",
-    imagen: require("../../../assets/profile-images/programador.png"),
-    onPerfilPress: () => console.log("Ver perfil de Juan Perez"),
-    rating: 4,
-  },
-  {
-    nombre: "Luis Martinez",
-    descripcion: "Experto en tecnología",
-    imagen: require("../../../assets/profile-images/bombero.png"),
-    onPerfilPress: () => console.log("Ver perfil de Luis Martinez"),
-    rating: 5,
-  },
-  {
-    nombre: "Jesus Araujo",
-    descripcion: "Especialista en Líneas Blancas",
-    imagen: require("../../../assets/profile-images/indie.png"),
-    onPerfilPress: () => console.log("Ver perfil de Carlos Araujo"),
-    rating: 3,
-  },
-];
-
 export function Mapa() {
   const insets = useSafeAreaInsets();
   const mapRef = useRef(null); 
+  const [tecnicosPorCiudad, setTecnicosPorCiudad] = useState([]);
+
 
   // Estado para manejar el modal
   const [isModalVisible, setModalVisible] = useState(false);
   const [selectedMarker, setSelectedMarker] = useState(null);
 
-  const onMarkerSelected = (marker) => {
-    setSelectedMarker(marker); // Guardar datos del marcador seleccionado
-    setModalVisible(true); // Mostrar el modal
+  const onMarkerSelected = async (marker) => {
+      try {
+          const response = await axios.get(`http://<tu-backend>/tecnicos/por-zona/${marker.name}`);
+          const tecnicos = response.data.map((tecnico) => ({
+              nombre: tecnico.nombre,
+              descripcion: tecnico.descripcion,
+              imagen: require("../../../assets/profile-images/default.png"), // Imagen estática
+              onPerfilPress: () => console.log(`Ver perfil de ${tecnico.nombre}`),
+              rating: 4, // Rating estático
+          }));
+          setSelectedMarker(marker.name);
+          setTecnicosPorCiudad(tecnicos); // Actualiza el estado con los técnicos obtenidos
+          setModalVisible(true);
+      } catch (error) {
+          console.error('Error al obtener técnicos:', error);
+      }
   };
-
+  
   const closeModal = () => {
     setModalVisible(false); // Ocultar el modal
   };
@@ -132,7 +124,7 @@ export function Mapa() {
             <ScrollView contentContainerStyle={styles.scrollContent}>
               <MejoresTecnicos
                 titulo={`Técnicos por ${selectedMarker}`} // Título dinámico
-                tecnicos={tecnicosPorCiudad} // Lista de técnicos (puedes hacerla dinámica por marcador)
+                tecnicos={tecnicosPorCiudad} // Lista de técnicos dinámica
               />
             </ScrollView>
             <TouchableOpacity style={styles.closeButton} onPress={closeModal}>

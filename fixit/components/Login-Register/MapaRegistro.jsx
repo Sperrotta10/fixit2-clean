@@ -26,30 +26,6 @@ export const markers = [
   // otros marcres
 ];  
 
-const tecnicosPorCiudad = [
-  {
-    nombre: "Juan Perez",
-    descripcion: "Especialista en Refrigeración",
-    imagen: require("../../assets/profile-images/programador.png"),
-    onPerfilPress: () => console.log("Ver perfil de Juan Perez"),
-    rating: 4,
-  },
-  {
-    nombre: "Luis Martinez",
-    descripcion: "Experto en tecnología",
-    imagen: require("../../assets/profile-images/bombero.png"),
-    onPerfilPress: () => console.log("Ver perfil de Luis Martinez"),
-    rating: 5,
-  },
-  {
-    nombre: "Jesus Araujo",
-    descripcion: "Especialista en Líneas Blancas",
-    imagen: require("../../assets/profile-images/indie.png"),
-    onPerfilPress: () => console.log("Ver perfil de Carlos Araujo"),
-    rating: 3,
-  },
-];
-
 export function MapaRegistro() {
   const insets = useSafeAreaInsets();
   const mapRef = useRef(null); 
@@ -97,10 +73,15 @@ export function MapaRegistro() {
   const zonaSeleccionada = 'Zona 1'; // O el valor seleccionado por el usuario
 
   // Función para seleccionar la zona y regresar a la pantalla anterior
-  const seleccionarZona = ( zonaSeleccionada) => {
-    handleZonaSeleccionada(zonaSeleccionada); // Actualizar la zona en Tech_register
-    navigation.goBack(); // Regresar a la pantalla anterior
+  const seleccionarZona = (zonaSeleccionada) => {
+    if (handleZonaSeleccionada) {
+        handleZonaSeleccionada(zonaSeleccionada); // Llama a la función pasando la zona seleccionada
+    } else {
+        console.error("handleZonaSeleccionada no está definido");
+    }
+    navigation.goBack(); // Regresa a la pantalla anterior
   };
+
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
@@ -146,13 +127,17 @@ export function MapaRegistro() {
             
             {/* Botón para agregar ciudad */}
             <TouchableOpacity
-              style={styles.addButton}
-              onPress={() => {
-                seleccionarZona(selectedMarker); // Usa selectedMarker aquí
-                closeModal();
-              }}
+                style={styles.addButton}
+                onPress={() => {
+                    if (selectedMarker) {
+                        seleccionarZona(selectedMarker); // Pasa el nombre del marcador seleccionado como zona
+                    } else {
+                        console.error("No se seleccionó ningún marcador");
+                    }
+                    closeModal();
+                }}
             >
-              <Text style={styles.addButtonText}>Agregar ciudad</Text>
+                <Text style={styles.addButtonText}>Agregar ciudad</Text>
             </TouchableOpacity>
 
             {/* Botón para cerrar */}
