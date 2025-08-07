@@ -1,0 +1,205 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { Image, StyleSheet, Text, TouchableOpacity, View, Modal, ScrollView} from 'react-native';
+import MapView, { Marker, PROVIDER_GOOGLE} from 'react-native-maps';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useNavigation } from 'expo-router';
+//import { markers } from '../../../assets/markers';  // Asegúrate de tener tus datos de marcador en este archivo
+import { MejoresTecnicos } from './TecnicosZonas';
+import axios from 'axios';
+import Globals from '../../../services/server/config_ip';
+import { useRouter,useNavigationContainerRef } from 'expo-router'
+import { StackActions } from '@react-navigation/native';
+
+const INITIAL_REGION = {
+  latitude: 10.2,
+  longitude: -68,
+  latitudeDelta: 0.05,
+  longitudeDelta: 0.05,
+};
+
+export const markers = [
+  { name: 'La Viña', latitude: 10.217334, longitude: -68.018102, icon: require('../../../assets/iconoMarcadores.png') }, 
+  { name: 'El Viñedo', latitude: 10.213069, longitude: -68.014626, icon: require('../../../assets/iconoMarcadores.png') },
+  { name: 'Prebo', latitude: 10.20440, longitude: -68.02108, icon: require('../../../assets/iconoMarcadores.png') },
+  { name: 'El bosque', latitude: 10.196063, longitude: -68.025883, icon: require('../../../assets/iconoMarcadores.png') },
+  { name: 'Guataparo', latitude: 10.189082, longitude: -68.050486, icon: require('../../../assets/iconoMarcadores.png') },
+  { name: 'Lomas del Este', latitude: 10.192715, longitude: -67.995726, icon: require('../../../assets/iconoMarcadores.png') },
+  { name: 'La Trigaleña', latitude: 10.204203, longitude: -67.996670, icon: require('../../../assets/iconoMarcadores.png') },
+  { name: 'Trigal Sur', latitude: 10.211806, longitude: -67.995640, icon: require('../../../assets/iconoMarcadores.png') },
+  { name: 'Trigal Centro', latitude: 10.215983, longitude: -67.997889, icon: require('../../../assets/iconoMarcadores.png') },
+  { name: 'Trigal Norte', latitude: 10.225655, longitude: -67.999134, icon: require('../../../assets/iconoMarcadores.png') },
+  // otros marcadores
+];  
+
+export function Mapa() {
+  const insets = useSafeAreaInsets();
+  const mapRef = useRef(null); 
+  const [tecnicosPorCiudad, setTecnicosPorCiudad] = useState([]);
+
+  const router = useRouter(); // Usa useRouter para la navegación
+  const rootNavigation = useNavigationContainerRef();
+
+  // obtenemos config para las fetch
+  const IP = Globals.getIp();
+  const PORT = Globals.getPort();
+
+  // Estado para manejar el modal
+  const [isModalVisible, setModalVisible] = useState(false);
+  const [selectedMarker, setSelectedMarker] = useState(null);
+
+  const navigate = () => {
+    rootNavigation.dispatch(StackActions.popToTop());
+    router.replace('/(tabs-user)/Chat');
+  };
+
+  const onMarkerSelected = async (marker) => {
+      try {
+          const response = await axios.get(`http://${IP}:${PORT}/tecnicos/por-zona/${marker.name}`);
+          const tecnicos = response.data.map((tecnico) => ({
+              nombre: tecnico.nombre,
+              descripcion: tecnico.descripcion,
+              imagen: require("../../../assets/profile-images/bombero.png"), // Imagen estática
+              onPerfilPress: () => navigate(),
+              rating: 4, // Rating estático
+          }));
+          setSelectedMarker(marker.name);
+          setTecnicosPorCiudad(tecnicos); // Actualiza el estado con los técnicos obtenidos
+          setModalVisible(true);
+      } catch (error) {
+          console.error('Error al obtener técnicos:', error);
+      }
+  };
+  
+  const closeModal = () => {
+    setModalVisible(false); // Ocultar el modal
+  };
+  const navigation = useNavigation();
+
+  // Configuración para el botón de navegación
+  useEffect(() => {
+    navigation.setOptions({
+      headerRight: () => (
+        <TouchableOpacity onPress={focusMap}>
+          <View style={{ padding: 10 }}>
+            <Text>Focus</Text>
+          </View>
+        </TouchableOpacity>
+      ),
+    });
+  }, [navigation]);
+
+  const focusMap = () => {
+    mapRef.current?.animateToRegion(INITIAL_REGION);
+  };
+
+  const onRegionChange = (region) => {
+    console.log(region);
+  };
+
+  return (
+    <View style={[styles.container, { paddingTop: insets.top }]}>
+      <MapView
+        style={styles.map}
+        initialRegion={INITIAL_REGION}
+        showsUserLocation
+        showsMyLocationButton
+        provider={PROVIDER_GOOGLE}
+        ref={mapRef}
+        onRegionChangeComplete={onRegionChange}
+      >
+        {/* Agregar marcadores */}
+        {markers.map((marker, index) => (
+          
+          <Marker
+            key={index}
+            coordinate={{
+              latitude: marker.latitude,
+              longitude: marker.longitude,
+            }}
+            onPress={() => onMarkerSelected(marker)}
+          >
+            {/* Contenedor de la imagen personalizada */}
+            <Image
+              source={marker.icon}
+              style={styles.icon} // Estilo para ajustar tamaño
+            />
+          </Marker>
+        ))}
+      </MapView>
+      {/* Modal para mostrar la información */}
+      <Modal
+        visible={isModalVisible}
+        transparent={true}
+        animationType="slide"
+        onRequestClose={closeModal}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContainer}>
+            <ScrollView contentContainerStyle={styles.scrollContent}>
+              <MejoresTecnicos
+                titulo={`Técnicos por ${selectedMarker}`} // Título dinámico
+                tecnicos={tecnicosPorCiudad} // Lista de técnicos dinámica
+              />
+            </ScrollView>
+            <TouchableOpacity style={styles.closeButton} onPress={closeModal}>
+              <Text style={styles.closeButtonText}>Cerrar</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  icon: {
+    width: 40, // Ajusta el tamaño del ícono aquí
+    height: 40, // Ajusta el tamaño del ícono aquí
+    resizeMode: 'contain', // Asegura que la imagen no se deforme
+  },
+  container: {
+    flex: 1,
+  },
+  map: {
+    width: "100%",
+    height: "100%",
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: "bold",
+    marginBottom: 550,
+  },
+  closeButtonText: {
+    color: "white",
+    fontWeight: "bold",
+  },
+  
+  modalContainer: {
+    width: "90%",
+    maxHeight: "80%", // Asegura que el modal no ocupe toda la pantalla
+    padding: 20,
+    backgroundColor: "white",
+    borderRadius: 10,
+    shadowColor: "#000",
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
+    elevation: 5,
+  },
+  
+  scrollContent: {
+    paddingBottom: 20, // Espacio adicional para evitar que el contenido quede cortado
+  },
+  closeButton: {
+    marginTop: 10,
+    alignSelf: "center",
+    padding: 10,
+    backgroundColor: "#007BFF",
+    borderRadius: 5,
+  },
+});
