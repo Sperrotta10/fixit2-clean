@@ -1,5 +1,5 @@
 const bcryptjs = require('bcryptjs');
-const jwt = require('jsonwebtoken');
+//const jwt = require('jsonwebtoken');
 const {establecer_conexion} = require('../../server/conexion');
 
 
@@ -127,6 +127,7 @@ const change_password = async (req,res) => {
                 res.json({ message: 'Contraseña actualizada con éxito' });
                 
             } catch (error) {
+                console.error(error);
                 return res.status(404).json({ message: "Error al actualizar Contraseña." });
             }
             

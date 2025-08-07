@@ -3,6 +3,7 @@ const {create_register} = require('../controller/register');
 const {create_login, validarToken, decodificarToken} = require('../controller/login');
 const {create_register_tech} = require('../controller/register_tech');
 const {obtener_tecnicos, obtener_usuarios, obtener_info_perfil, comparar_password, change_password, updateProfile,create_service_request} = require('../controller/funcionalidades');
+const {tecnicos_zone} = require('../controller/mapa_funcionalidad')
 
 const rutas = () => {
 
@@ -29,6 +30,8 @@ const rutas = () => {
     // funcionalidades para realizar solicitud de servicio
     routes.post('/solicitudes', create_service_request);
     
+    // mapa de tecnicos
+    routes.get('/tecnicos/por-zona/:zona', tecnicos_zone);
 
     return routes;
 }

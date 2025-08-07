@@ -3,7 +3,7 @@ const jwt = require('jsonwebtoken');
 const {establecer_conexion} = require('../../server/conexion');
 const path = require('path');
 
-require('dotenv').config({ path: require('path').resolve(__dirname, '../../../.env') }); // Carga las variables de entorno
+require('dotenv').config({ path: path.resolve(__dirname, '../../../.env') }); // Carga las variables de entorno
 const secret = process.env.JWT_SECRET; // Obtiene la clave secreta desde las variables de entorno
 
 
@@ -106,6 +106,7 @@ const decodificarToken = (req, res) => {
         }
         
     } catch (error) {
+        console.error(error);
         res.status(400).json({ error: 'Error al decodificar el token' });
     }
 

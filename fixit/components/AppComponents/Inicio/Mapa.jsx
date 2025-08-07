@@ -1,11 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Image, Alert, StyleSheet, Text, TouchableOpacity, View, Modal, ScrollView} from 'react-native';
-import MapView, { Callout, Marker, PROVIDER_GOOGLE, Region, Polygon} from 'react-native-maps';
+import { Image, StyleSheet, Text, TouchableOpacity, View, Modal, ScrollView} from 'react-native';
+import MapView, { Marker, PROVIDER_GOOGLE} from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from 'expo-router';
 //import { markers } from '../../../assets/markers';  // Asegúrate de tener tus datos de marcador en este archivo
 import { MejoresTecnicos } from './TecnicosZonas';
 import axios from 'axios';
+import Globals from '../../../services/server/config_ip';
+import { useRouter,useNavigationContainerRef } from 'expo-router'
+import { StackActions } from '@react-navigation/native';
 
 const INITIAL_REGION = {
   latitude: 10.2,
@@ -33,19 +36,30 @@ export function Mapa() {
   const mapRef = useRef(null); 
   const [tecnicosPorCiudad, setTecnicosPorCiudad] = useState([]);
 
+  const router = useRouter(); // Usa useRouter para la navegación
+  const rootNavigation = useNavigationContainerRef();
+
+  // obtenemos config para las fetch
+  const IP = Globals.getIp();
+  const PORT = Globals.getPort();
 
   // Estado para manejar el modal
   const [isModalVisible, setModalVisible] = useState(false);
   const [selectedMarker, setSelectedMarker] = useState(null);
 
+  const navigate = () => {
+    rootNavigation.dispatch(StackActions.popToTop());
+    router.replace('/(tabs-user)/Chat');
+  };
+
   const onMarkerSelected = async (marker) => {
       try {
-          const response = await axios.get(`http://<tu-backend>/tecnicos/por-zona/${marker.name}`);
+          const response = await axios.get(`http://${IP}:${PORT}/tecnicos/por-zona/${marker.name}`);
           const tecnicos = response.data.map((tecnico) => ({
               nombre: tecnico.nombre,
               descripcion: tecnico.descripcion,
-              imagen: require("../../../assets/profile-images/default.png"), // Imagen estática
-              onPerfilPress: () => console.log(`Ver perfil de ${tecnico.nombre}`),
+              imagen: require("../../../assets/profile-images/bombero.png"), // Imagen estática
+              onPerfilPress: () => navigate(),
               rating: 4, // Rating estático
           }));
           setSelectedMarker(marker.name);
@@ -72,7 +86,7 @@ export function Mapa() {
         </TouchableOpacity>
       ),
     });
-  }, []);
+  }, [navigation]);
 
   const focusMap = () => {
     mapRef.current?.animateToRegion(INITIAL_REGION);
@@ -91,7 +105,7 @@ export function Mapa() {
         showsMyLocationButton
         provider={PROVIDER_GOOGLE}
         ref={mapRef}
-        //onRegionChangeComplete={onRegionChange}
+        onRegionChangeComplete={onRegionChange}
       >
         {/* Agregar marcadores */}
         {markers.map((marker, index) => (
@@ -102,7 +116,7 @@ export function Mapa() {
               latitude: marker.latitude,
               longitude: marker.longitude,
             }}
-            onPress={() => onMarkerSelected(marker.name)}
+            onPress={() => onMarkerSelected(marker)}
           >
             {/* Contenedor de la imagen personalizada */}
             <Image
@@ -156,42 +170,16 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  modalContainer: {
-    width: "90%",
-    padding: 20,
-    backgroundColor: "white",
-    borderRadius: 10,
-    shadowColor: "#000",
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-    elevation: 5,
-  },
   modalTitle: {
     fontSize: 18,
     fontWeight: "bold",
     marginBottom: 550,
   },
-  closeButton: {
-    marginTop: 20,
-    alignSelf: "center",
-    padding: 10,
-    backgroundColor: "#007BFF",
-    borderRadius: 5,
-  },
   closeButtonText: {
     color: "white",
     fontWeight: "bold",
   },
-
-  container: {
-    flex: 1,
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
-    justifyContent: "center",
-    alignItems: "center",
-  },
+  
   modalContainer: {
     width: "90%",
     maxHeight: "80%", // Asegura que el modal no ocupe toda la pantalla
@@ -203,11 +191,7 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     elevation: 5,
   },
-  modalTitle: {
-    fontSize: 18,
-    fontWeight: "bold",
-    marginBottom: 15,
-  },
+  
   scrollContent: {
     paddingBottom: 20, // Espacio adicional para evitar que el contenido quede cortado
   },
@@ -217,9 +201,5 @@ const styles = StyleSheet.create({
     padding: 10,
     backgroundColor: "#007BFF",
     borderRadius: 5,
-  },
-  closeButtonText: {
-    color: "white",
-    fontWeight: "bold",
   },
 });
