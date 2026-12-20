@@ -451,21 +451,6 @@ FixIt es un proyecto académico en evolución. A continuación se resume el esta
 
 ---
 
-## Solución de problemas
-
-| Problema | Posible causa y solución |
-| --- | --- |
-| La app en el teléfono no conecta con la API | `API_IP` debe ser la IP local de la PC (no `localhost`), ambos dispositivos en la misma red Wi-Fi y el puerto `3000` permitido en el firewall. |
-| En emulador Android no responde la API | Usa el host del emulador para referirte al `localhost` de la PC anfitriona. |
-| `Error al conectarse a la base de datos` | Verifica que el servicio MySQL esté activo y que `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USER` y `DB_PASSWORD` en `fixit/.env` sean correctos. |
-| El registro de técnico falla | Comprueba que exista la columna `zona` en la tabla `Tecnicos` y que las categorías enviadas existan en `Categoria`. |
-| El token es inválido o expiró | Los tokens duran 1 hora; cierra sesión e inicia sesión nuevamente. |
-| El mapa aparece en blanco o sin marcadores | En Expo Go debería funcionar con la configuración por defecto; si generas una build nativa propia (EAS), configura una API key de Google Maps para Android. |
-| No aparecen mensajes en el chat | Habilita Cloud Firestore en Firebase, verifica las credenciales del `.env` y que las reglas permitan leer/escribir la colección `chat`. |
-| Los cambios de código o `.env` no se reflejan | Reinicia Metro limpiando la caché: `npx expo start -c`. |
-
----
-
 ## Recursos del proyecto
 
 - Repositorio: [github.com/Sperrotta10/App_movil_fixit](https://github.com/Sperrotta10/App_movil_fixit)
